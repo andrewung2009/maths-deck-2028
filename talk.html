@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe5">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Short talk track and backup answers for a conversation with parents about the Final 12 maths shortlist, 2028 entry.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Maths 12 — Parents">
+  <title>Talk with parents — Final 12 maths shortlist</title>
+  <style>
+    :root {
+      --paper: #f4efe5; --paper-2: #fbf8f1; --paper-3: #ece5d7; --card: #fbf8f1;
+      --ink: #191c1a; --muted: #5c605a; --faint: #8a8d85;
+      --line: #d7cfbf; --line-strong: #b9af9b;
+      --accent: #c64f2b; --accent-dark: #9e3a1c; --accent-soft: #f6e2d8;
+      --green: #1f4d44; --green-soft: #dcebe4;
+      --gold: #8b641a; --gold-soft: #f4ead2;
+      --red: #8a3434; --red-soft: #f3dedb;
+      --blue: #2f4f6f; --blue-soft: #e1e8f0;
+      --shadow: 0 1px 0 rgba(25, 28, 26, .04), 0 14px 34px -22px rgba(25, 28, 26, .35);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111513; --paper-2: #1a201d; --paper-3: #242c28; --card: #1a201d;
+        --ink: #f3eee2; --muted: #b2b8ae; --faint: #858d84;
+        --line: #303a34; --line-strong: #4b5a51;
+        --accent: #e98764; --accent-dark: #f0a487; --accent-soft: #3a241d;
+        --green: #8fd3c3; --green-soft: #1d3a33; --gold: #e5c07b; --gold-soft: #3a3020;
+        --red: #f0a19a; --red-soft: #3b2222; --blue: #a9c7e6; --blue-soft: #20303f;
+        --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 16px 40px -24px rgba(0, 0, 0, .8);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-dark); }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(880px, 100% - 32px); margin: 0 auto; }
+
+    /* top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 env(safe-area-inset-top, 0); min-height: 54px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 1rem; white-space: nowrap; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--ink); color: var(--paper-2); font-family: var(--serif); }
+    .brand em { font-style: normal; color: var(--accent); }
+    .actions { display: flex; gap: 6px; flex: 0 0 auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px; border-radius: 10px; border: 1px solid var(--line-strong);
+      background: var(--paper-2); color: var(--ink); padding: 8px 11px; font-size: .78rem; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+    .btn.primary { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+    .btn:active { transform: translateY(1px); }
+    .btn .long { display: none; }
+    @media (min-width: 520px) { .btn .long { display: inline; } }
+
+    /* hero */
+    .hero { padding: 30px 0 20px; }
+    .eyebrow { margin: 0 0 6px; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.025em; line-height: 1.05; font-size: clamp(2rem, 7vw, 3.2rem); margin: 0 0 10px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lede { margin: 0 0 12px; font-size: 1.02rem; color: var(--muted); max-width: 68ch; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+    .chip { display: inline-flex; border-radius: 999px; border: 1px solid var(--line); background: var(--paper-2); padding: 4px 10px; font-size: .72rem; font-weight: 650; color: var(--muted); }
+    .howto { background: var(--paper-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 10px 13px; font-size: .85rem; color: var(--muted); margin: 0 0 14px; }
+    .howto strong { color: var(--ink); }
+    .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .jump a { text-decoration: none; color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; font-size: .74rem; font-weight: 700; }
+    .jump a b { color: var(--accent); margin-right: 3px; }
+
+    /* step sections */
+    .step { padding: 26px 0 8px; }
+    .step-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 18px 16px; }
+    @media (min-width: 700px) { .step-card { padding: 24px 26px; } }
+    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .step-num { width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto; display: grid; place-items: center; background: var(--ink); color: var(--paper-2); font-family: var(--serif); font-weight: 600; font-size: 1rem; }
+    .step-head h2 { margin: 0; font-family: var(--serif); font-size: clamp(1.35rem, 4vw, 1.75rem); line-height: 1.15; letter-spacing: -.015em; }
+    .say { background: var(--accent-soft); border-radius: 11px; padding: 11px 13px; font-size: .95rem; line-height: 1.5; margin: 0 0 12px; color: var(--ink); }
+    .say b { font-weight: 750; }
+    .sub { color: var(--muted); font-size: .88rem; margin: 0 0 10px; }
+    .tiny { font-size: .72rem; color: var(--faint); line-height: 1.45; }
+
+    /* step 1 country grid */
+    .final-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 10px; }
+    @media (min-width: 640px) { .final-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .country-box { background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; }
+    .country-box .cc { display: inline-block; background: var(--ink); color: var(--paper-2); border-radius: 6px; padding: 1px 6px; font-size: .6rem; font-weight: 800; letter-spacing: .05em; margin-bottom: 3px; }
+    .country-box strong { display: block; font-size: .84rem; line-height: 1.25; }
+    .country-box span { display: block; font-size: .74rem; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+    .lottery-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: var(--paper-3); border-radius: 11px; padding: 9px 11px; font-size: .82rem; margin: 0 0 8px; }
+    .tag { display: inline-flex; border-radius: 999px; padding: 2px 8px; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .tag.lot { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag.good { background: var(--green-soft); color: var(--green); }
+    .tag.mid { background: var(--gold-soft); color: var(--gold); }
+
+    /* step 2 years */
+    .year-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+    @media (min-width: 680px) { .year-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .year-box { background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .year-box h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.15rem; }
+    .year-box p { margin: 0; font-size: .84rem; color: var(--muted); line-height: 1.45; }
+    .year-box b { color: var(--ink); }
+
+    /* tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); margin: 10px 0 8px; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: .8rem; line-height: 1.4; min-width: 780px; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--paper-3); font-size: .62rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td strong { font-weight: 750; }
+    .country-row td { background: color-mix(in srgb, var(--paper-3) 55%, transparent); font-size: .64rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding: 5px 9px; }
+    .est { display: inline-block; background: var(--gold-soft); color: var(--gold); border-radius: 4px; padding: 0 4px; font-size: .55rem; font-weight: 800; letter-spacing: .04em; vertical-align: 1px; }
+    .off { display: inline-block; background: var(--green-soft); color: var(--green); border-radius: 4px; padding: 0 4px; font-size: .55rem; font-weight: 800; letter-spacing: .04em; vertical-align: 1px; }
+    .swipe-hint { font-size: .7rem; color: var(--faint); margin: 0 0 8px; }
+
+    /* admission cards */
+    .adm-summary { display: grid; gap: 6px; margin: 0 0 12px; }
+    .adm-line { display: flex; gap: 8px; align-items: flex-start; background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: .82rem; line-height: 1.42; }
+    .adm-line .tag { flex: 0 0 auto; margin-top: 1px; }
+    .adm-uni { background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 7px; }
+    .adm-uni h3 { margin: 0 0 2px; font-family: var(--serif); font-size: 1.08rem; }
+    .adm-uni .deg { font-size: .72rem; color: var(--muted); margin: 0 0 6px; }
+    .adm-uni dl { margin: 0; display: grid; gap: 4px; }
+    .adm-uni dl > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+    .adm-uni dt { font-size: .56rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+    .adm-uni dd { margin: 0; font-size: .82rem; line-height: 1.42; }
+    .country-mini { margin: 12px 0 6px; font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-dark); }
+
+    /* step 5 asks */
+    .ask-list { margin: 0 0 10px; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: ask; }
+    .ask-list li { position: relative; background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 10px 40px; font-size: .88rem; line-height: 1.48; counter-increment: ask; }
+    .ask-list li::before { content: counter(ask); position: absolute; left: 10px; top: 10px; width: 22px; height: 22px; border-radius: 7px; background: var(--accent); color: #fff; font-weight: 800; font-size: .72rem; display: grid; place-items: center; }
+    .ask-list b { font-weight: 750; }
+    .closing { font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; margin: 4px 0 0; }
+
+    /* FAQ */
+    .faq { padding: 26px 0 10px; }
+    .faq-head h2 { margin: 0 0 4px; font-family: var(--serif); font-size: clamp(1.4rem, 4vw, 1.8rem); letter-spacing: -.015em; }
+    .faq-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 7px; overflow: hidden; box-shadow: var(--shadow); }
+    .faq-q { width: 100%; background: transparent; border: 0; text-align: left; padding: 11px 13px; font-weight: 750; font-size: .9rem; line-height: 1.35; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .faq-q::after { content: "+"; font-size: 1.15rem; color: var(--accent); flex: 0 0 auto; }
+    .faq-q[aria-expanded="true"]::after { content: "–"; }
+    .faq-a { padding: 0 13px 12px; font-size: .88rem; line-height: 1.55; color: var(--muted); }
+    .faq-a b { color: var(--ink); }
+
+    /* footer */
+    .footer { margin-top: 22px; background: var(--ink); color: #d9d2c4; padding: 22px 0 calc(24px + env(safe-area-inset-bottom)); font-size: .8rem; line-height: 1.55; }
+    .footer a { color: #f0a487; }
+    .footer strong { color: #fff; }
+    .footer .wrap { display: grid; gap: 8px; }
+
+    /* toast */
+    .toast { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 8px); background: var(--ink); color: var(--paper-2); font-size: .78rem; font-weight: 650; padding: 8px 14px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 50; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+    /* print */
+    @media print {
+      @page { margin: 13mm 12mm; }
+      body { background: #fff !important; color: #000; font-size: 9.4pt; line-height: 1.42; }
+      .topbar, .jump, .actions, .toast, .howto { display: none !important; }
+      .wrap { width: 100%; }
+      .hero { padding: 0 0 8px; }
+      h1 { font-size: 22pt; }
+      .hero p.lede { font-size: 10pt; color: #333; margin-bottom: 6px; }
+      .chips { margin-bottom: 6px; }
+      .chip { font-size: 7.5pt; padding: 1px 6px; }
+      .step { padding: 8px 0 0; break-inside: avoid; }
+      .step-card { box-shadow: none; border: 1px solid #999; border-radius: 6px; padding: 10px 12px; break-inside: avoid; }
+      .step-num { background: #000; color: #fff; width: 22px; height: 22px; font-size: 10pt; border-radius: 5px; }
+      .step-head h2 { font-size: 14pt; }
+      .say { background: #f1f1f1 !important; border: 1px solid #ccc; font-size: 9pt; }
+      .final-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+      .country-box { padding: 5px 6px; break-inside: avoid; }
+      .country-box strong { font-size: 8pt; } .country-box span { font-size: 7pt; }
+      .year-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+      .year-box { padding: 6px 7px; } .year-box h3 { font-size: 10.5pt; } .year-box p { font-size: 7.8pt; }
+      .table-wrap { overflow: visible; border: 1px solid #999; }
+      table { min-width: 0; font-size: 7.6pt; }
+      th, td { padding: 3px 5px; }
+      .adm-summary { display: none; }
+      .adm-uni { break-inside: avoid; border: 1px solid #bbb; padding: 6px 8px; margin-bottom: 4px; }
+      .adm-uni h3 { font-size: 9.5pt; } .adm-uni dd { font-size: 7.8pt; }
+      .ask-list li { break-inside: avoid; padding: 6px 8px 6px 28px; font-size: 8.4pt; }
+      .ask-list li::before { width: 17px; height: 17px; left: 6px; top: 7px; font-size: 7pt; background: #000; }
+      .closing { font-size: 10pt; }
+      .faq { padding-top: 10px; break-before: page; }
+      .faq-item { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; }
+      .faq-q { padding: 5px 8px; font-size: 8.6pt; cursor: default; }
+      .faq-q::after { display: none; }
+      .faq-a { display: block !important; padding: 0 8px 6px; font-size: 7.9pt; color: #222; }
+      .footer { background: #fff !important; color: #333; border-top: 1px solid #999; padding: 8px 0 0; margin-top: 10px; font-size: 7pt; }
+      .footer a { color: #333; } .footer strong { color: #000; }
+      .swipe-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">∑</span><span>Maths, <em>Shortlisted</em></span></div>
+      <div class="actions">
+        <button type="button" class="btn" id="copyBtn">🔗 <span class="long">Copy link</span></button>
+        <button type="button" class="btn primary" id="printBtn">🖨 <span class="long">Print / PDF</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Family conversation · Final 12 · 2028 entry</p>
+        <h1>Talking about my <em>maths degree</em></h1>
+        <p class="lede">Short talk track + backup answers for Mum &amp; Dad. Five numbered points, about five minutes.</p>
+        <div class="chips">
+          <span class="chip">Final 12 · 6 countries</span>
+          <span class="chip">1–2 per country</span>
+          <span class="chip">4 A-levels incl. Further Maths</span>
+          <span class="chip">Checked 18 Dec 2026</span>
+        </div>
+        <div class="howto"><strong>How to use:</strong> go through points <strong>1 → 5</strong> in order. Open the <strong>backup answers</strong> only if a question comes up. Tap <strong>Print / PDF</strong> for a clean handout.</div>
+        <nav class="jump" aria-label="Jump to talking point">
+          <a href="#p1"><b>1</b> Headline</a>
+          <a href="#p2"><b>2</b> Years</a>
+          <a href="#p3"><b>3</b> Living cost</a>
+          <a href="#p4"><b>4</b> Admission</a>
+          <a href="#p5"><b>5</b> Decide</a>
+          <a href="#faq"><b>?</b> Backup answers</a>
+        </nav>
+      </section>
+
+      <!-- 1 -->
+      <section class="step" id="p1">
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">1</span><h2>The headline</h2></div>
+          <p class="say"><b>Say:</b> “I’ve narrowed 22 universities down to <b>12</b>, across <b>six countries</b> — never more than two per country. It’s a fair comparison by country, not 20 tabs. <b>MIT is a separate lottery ticket</b>, applied on its own.”</p>
+          <div class="final-grid">
+            <div class="country-box"><span class="cc">NL</span><strong>Netherlands</strong><span>Groningen · TU/e</span></div>
+            <div class="country-box"><span class="cc">NZ</span><strong>New Zealand</strong><span>Canterbury · Auckland</span></div>
+            <div class="country-box"><span class="cc">SG</span><strong>Singapore</strong><span>NTU · NUS</span></div>
+            <div class="country-box"><span class="cc">CA</span><strong>Canada</strong><span>Waterloo · Toronto</span></div>
+            <div class="country-box"><span class="cc">HK</span><strong>Hong Kong</strong><span>HKU · HKUST</span></div>
+            <div class="country-box"><span class="cc">US</span><strong>USA</strong><span>Purdue · Northeastern</span></div>
+          </div>
+          <div class="lottery-line"><span class="tag lot">Lottery</span><strong>MIT</strong> — need-blind, full-need; applied separately (EA 1 Nov / RA 4 Jan). <strong>Princeton</strong> is a note-only ultra-reach (needs SAT/ACT for fall 2028).</div>
+          <p class="tiny">Ruled out / Bench: Utrecht, VU Amsterdam, Twente, Lund, Otago, Victoria; CUHK excluded — bilingual, not fully English-medium. Same list as the 19-slide phone deck.</p>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="step" id="p2">
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">2</span><h2>How many years</h2></div>
+          <p class="say"><b>Say:</b> “Four options are <b>3 years</b> in the Netherlands and New Zealand; most of the rest are <b>4 years</b>; Waterloo and Northeastern are 4-5 because of paid co-op terms. Shorter means lower total cost and faster to a master’s.”</p>
+          <div class="year-grid">
+            <div class="year-box"><h3>3 years</h3><p><b>Groningen</b> · <b>TU/e</b> · <b>Canterbury</b> · <b>Auckland</b><br>Lower total cost; straight into an MSc after.</p></div>
+            <div class="year-box"><h3>4 years</h3><p><b>NTU</b> · <b>NUS</b> · <b>HKU</b> · <b>HKUST</b> · <b>Toronto</b> · <b>Purdue</b><br>More time for internships and honours.</p></div>
+            <div class="year-box"><h3>4–5 years</h3><p><b>Waterloo</b> · <b>Northeastern</b><br>Paid co-op terms (Waterloo; optional at Northeastern); Waterloo’s official 2025 math co-op average is C$22.76–34.15/hour.</p></div>
+          </div>
+          <p class="tiny">3 years is standard for Netherlands / New Zealand BSc. Software / co-op options may extend to 5 years.</p>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="step" id="p3">
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">3</span><h2>Living cost — per year &amp; ≈ per semester</h2></div>
+          <p class="say"><b>Say:</b> “The table shows <b>tuition</b> and <b>living</b> separately, plus the <b>all-in</b> total. Tuition is roughly RM89–101k in the Netherlands, RM101–111k in New Zealand, RM58k in Singapore with the MOE grant (ASEAN rate), RM139–150k in Hong Kong, RM180–200k in Canada, and RM134–304k in the US depending on the university. Living is extra but cheaper in Asia; I’ve shown living per year and about half for a semester.”</p>
+          <div class="table-wrap" role="region" aria-label="Tuition and living cost by university" tabindex="0">
+            <table>
+              <thead><tr><th>University</th><th>Years</th><th>Tuition / year</th><th>Living / year</th><th>≈ Living / semester</th><th>All-in / year (tuition + living)</th></tr></thead>
+              <tbody>
+                <tr class="country-row"><td colspan="6">Netherlands</td></tr>
+                <tr><td><strong>Groningen</strong></td><td>3</td><td>€19,800 ≈ RM88.9k</td><td>€12–14k · ≈ RM54–63k <span class="est">EST</span></td><td>≈ RM27–31.5k</td><td>RM143–152k</td></tr>
+                <tr><td><strong>TU Eindhoven</strong></td><td>3</td><td>€22,400 ≈ RM100.6k</td><td>€12–14k · ≈ RM54–63k <span class="est">EST</span></td><td>≈ RM27–31.5k</td><td>RM155–164k</td></tr>
+                <tr class="country-row"><td colspan="6">New Zealand</td></tr>
+                <tr><td><strong>Canterbury</strong></td><td>3</td><td>NZ$44,980 (2027) / NZ$47,230 (2028) ≈ RM101–106k</td><td>NZ$18–22k · ≈ RM40–49k <span class="est">EST</span></td><td>≈ RM20–24.5k</td><td>RM149–158k</td></tr>
+                <tr><td><strong>Auckland</strong></td><td>3</td><td>NZ$49,582 Maths fee (2027) + SSF ~NZ$1,158 ≈ RM114k</td><td>NZ$20–25k · ≈ RM45–56k <span class="est">EST</span></td><td>≈ RM22–28k</td><td>RM158–170k</td></tr>
+                <tr class="country-row"><td colspan="6">Singapore</td></tr>
+                <tr><td><strong>NTU</strong></td><td>4</td><td>S$18,050 with MOE grant (ASEAN rate) ≈ RM58k · no grant ≈ RM117–130k</td><td>S$10–15.5k · ≈ RM32–50k <span class="est">EST</span></td><td>≈ RM16–25k</td><td>RM90–108k (MOE grant + 3-yr bond)</td></tr>
+                <tr><td><strong>NUS</strong></td><td>4</td><td>S$18,050 with MOE grant (ASEAN rate) ≈ RM58k <span class="off">OFFICIAL</span></td><td>S$10–16.29k · ≈ RM32–52k <span class="off">OFFICIAL</span></td><td>≈ RM16–26k</td><td>RM90–110k (MOE grant + 3-yr bond)</td></tr>
+                <tr class="country-row"><td colspan="6">Canada</td></tr>
+                <tr><td><strong>Waterloo</strong></td><td>4–5</td><td>C$62,000 first year (2 terms) + ~C$1,500 books ≈ RM184k</td><td>C$15–18k · ≈ RM43–52k <span class="est">EST</span></td><td>≈ RM21.5–26k per study term</td><td>RM228–236k before co-op income</td></tr>
+                <tr><td><strong>Toronto</strong></td><td>4</td><td>C$66,110 (2026–27) ≈ RM192k <span class="off">OFFICIAL</span> + ~C$3,050 fees/UHIP</td><td>C$18–22k · ≈ RM52–64k <span class="est">EST</span></td><td>≈ RM26–32k</td><td>RM253–264k (incl. fees + est. living)</td></tr>
+                <tr class="country-row"><td colspan="6">Hong Kong</td></tr>
+                <tr><td><strong>HKU</strong></td><td>4</td><td>HK$280,000 ≈ RM149.5k</td><td>HK$67.3–87.9k · ≈ RM36–47k <span class="off">OFFICIAL</span></td><td>≈ RM18–23.5k</td><td>RM185–196k</td></tr>
+                <tr><td><strong>HKUST</strong></td><td>4</td><td>HK$260,000 ≈ RM138.7k</td><td>HK$86–116k · ≈ RM46–62k <span class="off">OFFICIAL EST</span></td><td>≈ RM23–31k</td><td>RM185–201k</td></tr>
+                <tr class="country-row"><td colspan="6">USA</td></tr>
+                <tr><td><strong>Purdue</strong></td><td>4</td><td>US$32,104 tuition + fees (2026–27) ≈ RM134k <span class="off">OFFICIAL</span></td><td>US$20.6k incl. housing/food + other ≈ RM86k <span class="off">OFFICIAL</span></td><td>≈ RM43k</td><td>~RM220k (official COA)</td></tr>
+                <tr><td><strong>Northeastern</strong></td><td>4–5</td><td>US$71,050 + US$1,650 fees ≈ RM304k (2026–27)</td><td>US$25.6k · ≈ RM107k <span class="off">OFFICIAL EST</span></td><td>≈ RM53.5k</td><td>~RM411k — needs merit / co-op</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="swipe-hint">Swipe the table sideways on a phone →</p>
+          <p class="tiny"><span class="off">OFFICIAL</span> university-published figure · <span class="est">EST</span> our estimate. MYR at 16 Dec 2026 FX. <b>Tuition</b> = published tuition (plus fees where noted) · <b>Living</b> = accommodation, food, transport, personal · <b>All-in</b> = tuition + estimated living. Per-semester living ≈ half the annual figure; Waterloo’s is per 4-month study term. Canterbury also charges a Student Services Fee ~NZ$1,285; Auckland adds a Student Services Fee ~NZ$1,158. Toronto all-in includes ~C$3,050 ancillary/UHIP; Purdue living = housing/food US$16.7k + books/transport/personal US$3.9k. NTU/NUS figures use the ASEAN rate and assume the 3-year Singapore work bond.</p>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="step" id="p4">
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">4</span><h2>Admission criteria — what each one needs</h2></div>
+          <p class="say"><b>Say:</b> “At my predicted <b>A*AA–AAB</b>, five are likely realistic, seven are plausible but not safe, and MIT is a lottery. The rules differ: some count A-level grades, some want 4 A-levels in one sitting, Waterloo needs an AIF, and the US expects SAT/ACT for Purdue and MIT while Northeastern is test-optional.”</p>
+          <div class="adm-summary">
+            <div class="adm-line"><span class="tag good">Likely</span><span><b>Groningen · Canterbury · TU/e · Auckland · Purdue</b> — requirements-based or comfortably above threshold.</span></div>
+            <div class="adm-line"><span class="tag mid">Plausible</span><span><b>NTU · NUS · HKUST · HKU · Waterloo · Toronto · Northeastern</b> — competitive; A*AA–AAB is in range but not guaranteed.</span></div>
+            <div class="adm-line"><span class="tag lot">Lottery</span><span><b>MIT</b> — SAT/ACT + essays + interview; separate application. <b>Princeton</b> — note only.</span></div>
+          </div>
+
+          <p class="country-mini">Netherlands</p>
+          <div class="adm-uni"><h3>Groningen — BSc Mathematics</h3><p class="deg">3 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>VWO-equivalent incl. Maths; no published grade cut-off</dd></div>
+            <div><dt>English</dt><dd>Exempt with 3 British A-levels A*–C; else IELTS 6.0 overall (min 6.0 each band, 2027/28)</dd></div>
+            <div><dt>Deadline</dt><dd>1 May (non-EU) · early-bird 1 Oct–28 Feb, decision ≈ 15 working days</dd></div>
+          </dl></div>
+          <div class="adm-uni"><h3>TU Eindhoven — BSc Applied Mathematics</h3><p class="deg">3 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>VWO-equivalent + Mathematics — <b>Physics not required</b></dd></div>
+            <div><dt>English</dt><dd>IELTS 6.5 overall (min 6.0 per section); exempt if full British curriculum (GCSE + A-levels) at an international/British school outside UK</dd></div>
+            <div><dt>Deadline</dt><dd>1 May (Studielink) · opens 1 Oct · €100 application fee</dd></div>
+          </dl></div>
+
+          <p class="country-mini">New Zealand</p>
+          <div class="adm-uni"><h3>Canterbury — BSc Mathematics</h3><p class="deg">3 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>UE equivalent: rank score ≥120 + min D in ≥3 A-levels (A*AA = 380)</dd></div>
+            <div><dt>English</dt><dd>IELTS 6.0 average (min 5.5 each band)</dd></div>
+            <div><dt>Deadline</dt><dd>1 Dec (Sem 1 Feb) · 1 May (Sem 2 Jul)</dd></div>
+          </dl></div>
+          <div class="adm-uni"><h3>Auckland — BSc Mathematics</h3><p class="deg">3 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>3 A-level subjects · 2027 likely BCC for most BSc majors</dd></div>
+            <div><dt>English</dt><dd>IELTS 6.0 overall; no band below 5.5</dd></div>
+            <div><dt>Deadline</dt><dd>~8 Dec (Sem 1) · ~4 Jul (Sem 2)</dd></div>
+          </dl></div>
+
+          <p class="country-mini">Singapore</p>
+          <div class="adm-uni"><h3>NTU — BSc Mathematical Sciences</h3><p class="deg">4 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd><b>4 A-levels in the same sitting</b> · actual results only · strong Maths</dd></div>
+            <div><dt>English</dt><dd>IELTS 6.5 (Writing 6.5, Speaking 6.5)</dd></div>
+            <div><dt>Deadline</dt><dd>~19 Mar (2027 cycle); scholarship same date</dd></div>
+          </dl></div>
+          <div class="adm-uni"><h3>NUS — BSc Mathematics</h3><p class="deg">4 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>≥3 A-levels (4 preferred); one sitting, or two within 12 months</dd></div>
+            <div><dt>English</dt><dd>Not required for A-level holders (NUS official page)</dd></div>
+            <div><dt>Deadline</dt><dd>16 Dec – 17 Feb (late window to 19 Mar)</dd></div>
+          </dl></div>
+
+          <p class="country-mini">Canada</p>
+          <div class="adm-uni"><h3>Waterloo — BMath co-op</h3><p class="deg">4–5 yrs incl. co-op · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>A in A-level Maths + A in two other academic A-levels · AIF required</dd></div>
+            <div><dt>English</dt><dd>IELTS 6.5 overall (W 6.5, S 6.5, R 6.0, L 6.0)</dd></div>
+            <div><dt>Deadline</dt><dd>1 Feb application · 15 Feb documents · optional Euclid</dd></div>
+          </dl></div>
+          <div class="adm-uni"><h3>Toronto — BSc Mathematics</h3><p class="deg">4 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>5 IGCSE/GCSE + 3 A-levels; Calculus/Maths at AS or A level</dd></div>
+            <div><dt>English</dt><dd>IELTS 6.5 overall (no band below 6.0)</dd></div>
+            <div><dt>Deadline</dt><dd>15 Jan via OUAC (recommended 7 Nov; documents 1 Feb)</dd></div>
+          </dl></div>
+
+          <p class="country-mini">Hong Kong</p>
+          <div class="adm-uni"><h3>HKU — BSc (Intensive Major in Mathematics)</h3><p class="deg">4 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>Competitive — lowest 2025 GCEAL score: <b>1A*, 2A</b></dd></div>
+            <div><dt>English</dt><dd>IELTS 6.5 overall, Writing &amp; Speaking ≥6.0 (same attempt); or GCE AS/A-Level English grade C</dd></div>
+            <div><dt>Deadline</dt><dd>First round ~25 Nov · closes ~25 Aug</dd></div>
+          </dl></div>
+          <div class="adm-uni"><h3>HKUST — BSc Mathematics (7 tracks)</h3><p class="deg">4 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>GCEAL/IAL with Mathematics required; exact grades not published</dd></div>
+            <div><dt>English</dt><dd>IELTS 6.0 overall · TOEFL 80</dd></div>
+            <div><dt>Deadline</dt><dd>Priority ~25 Nov · closes 30 Jun</dd></div>
+          </dl></div>
+
+          <p class="country-mini">USA</p>
+          <div class="adm-uni"><h3>Purdue — BS Mathematics</h3><p class="deg">4 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>A-levels accepted; strong Maths expected</dd></div>
+            <div><dt>English</dt><dd>TOEFL 4.5 (min 4.0/section, new scale from Jan 2026) · IELTS 6.5 (min 6.0 each) · DET 115 (subscores 110+)</dd></div>
+            <div><dt>Deadline</dt><dd>EA 1 Nov · Regular 15 Jan · <b>SAT/ACT/CLT expected</b></dd></div>
+          </dl></div>
+          <div class="adm-uni"><h3>Northeastern — BS Mathematics (co-op)</h3><p class="deg">4–5 yrs · English-taught</p><dl>
+            <div><dt>A-level</dt><dd>A-levels accepted; holistic review; predicted or final results</dd></div>
+            <div><dt>English</dt><dd>No minimum — admitted middle 50% IELTS 7.5–8.0; TOEFL iBT 5.0–5.5 (new scale from Jan 2026)</dd></div>
+            <div><dt>Deadline</dt><dd>ED I / EA 1 Nov · ED II / RD 1 Jan · test-optional</dd></div>
+          </dl></div>
+
+          <div class="lottery-line" style="margin-top:10px"><span class="tag lot">Also USA</span><strong>MIT</strong> — SAT/ACT required; EA 1 Nov / RA 4 Jan; need-blind full-need. <strong>Princeton</strong> (note only) — SAT/ACT required for fall 2028; SCEA 1 Nov / RD 1 Jan; need-blind full-need.</div>
+          <p class="tiny">Dates are 2027-cycle; shift +1 year for 2028 entry and verify on official pages. Sources: official university admissions, fees and English-requirement pages checked 18 Dec 2026 (see the phone deck for links).</p>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="step" id="p5">
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">5</span><h2>What we need to decide today</h2></div>
+          <p class="say"><b>Say:</b> “I’m not asking you to pick one university today. I need three things from you: agreement on the list, a clear budget number, and a yes on the next steps.”</p>
+          <ol class="ask-list">
+            <li><b>Agree the structure:</b> the Final 12 — 1–2 per country across NL, NZ, SG, CA, HK, USA — with MIT as a separate lottery ticket. No more than 12 applications in the main list (13 if MIT is included).</li>
+            <li><b>Confirm the budget:</b> normal annual cap <b>≤ RM200k</b>; stretch to <b>~RM230k</b> only where it is clearly worth it — Waterloo (upfront cash ~RM228k year 1; official 2025 math co-op average C$22.76–34.15/h ≈ RM281k over 6 work terms) and now <b>Purdue</b> (official COA ~RM220k/yr, 2026–27). <b>Northeastern</b> is realistic admission-wise but costs ~RM411k/yr before merit/co-op — treat as conditional.</li>
+            <li><b>Agree next steps:</b> register/plan <b>SAT or ACT</b> for MIT and Purdue (and Princeton if we keep the note); watch the first deadlines — HKU/HKUST priority ~25 Nov, NUS 16 Dec–17 Feb, Waterloo 1 Feb, NTU ~19 Mar, NL/NZ 1 Dec–1 May. I’ll check portal documents and bring you the list.</li>
+          </ol>
+          <p class="closing">Bottom line: <b>Groningen is my #1</b> (pure-first scorecard 81.5), with <b>Waterloo, NTU, HKUST and NUS</b> right behind; the rest are safe or conditional options.</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq" id="faq">
+        <div class="faq-head">
+          <p class="eyebrow">Backup answers</p>
+          <h2>If they ask…</h2>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq1">Why only one or two per country?</button>
+          <div class="faq-a" id="faq1" hidden>So the comparison is fair and manageable: <b>12 applications across 6 countries, max 2 per country</b>. It covers each region’s best fit without ending up with 20 options. MIT is the only exception — a lottery ticket applied on its own.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq2">3-year vs 4-year degrees — does it matter?</button>
+          <div class="faq-a" id="faq2" hidden>Yes: a 3-year BSc (Netherlands, New Zealand) costs one year less in living and tuition and gets me to a master’s sooner. 4-year degrees (Singapore, Hong Kong, Canada, USA) give more time for internships, honours or co-op. Waterloo is 4–5 years because of paid co-op work terms.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq3">Does “living cost” include tuition?</button>
+          <div class="faq-a" id="faq3" hidden><b>No — tuition and living are shown in separate columns.</b> Tuition is the university fee (e.g. Groningen €19,800 ≈ RM88.9k; HKU HK$280,000 ≈ RM149.5k; Purdue US$32,104 ≈ RM134k; Northeastern ~RM304k). Living is only accommodation, food, transport and personal expenses (e.g. Groningen ~RM54–63k; HKU ~RM36–47k). The <b>all-in</b> column adds tuition + living for the year. The per-semester figure is approximately half the annual living number. Figures marked <b>OFFICIAL</b> are university-published; <b>EST</b> are our estimates. NTU/NUS with MOE grant assume the 3-year bond.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq4">Why is Northeastern on the list if it costs ~RM411k?</button>
+          <div class="faq-a" id="faq4" hidden>Because it is a realistic US admit with a co-op option in Boston. But its sticker price (US$98.3k total cost ≈ RM411k/yr) is above our budget — it only works with significant merit scholarship or co-op earnings. If the money is not there, we drop it or keep it conditional. Purdue is cheaper than Northeastern, but its official COA is now ~RM220k/yr (2026–27) — inside the ~RM230k stretch, not the normal RM200k cap.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq5">What if I get AAB instead of A*AA?</button>
+          <div class="faq-a" id="faq5" hidden>Groningen, Canterbury, TU/e, Auckland and Purdue remain likely; NTU, NUS, HKUST, HKU, Waterloo, Toronto and Northeastern are still worth applying to but become less certain. MIT stays a lottery either way — which is why the list has several realistic options.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq6">Do I need IELTS?</button>
+          <div class="faq-a" id="faq6" hidden>It depends: Groningen, TU/e, NUS and HKU may not need IELTS — Groningen exempts 3 British A-levels A*–C, TU/e exempts a full British curriculum (GCSE + A-levels) at an international/British school outside the UK, NUS does not require English for A-level holders, and HKU accepts GCE AS/A-Level English grade C. Otherwise: IELTS <b>6.0</b> for Groningen (min 6.0 each band), Canterbury (min 5.5 each), Auckland (min 5.5 each), HKUST; <b>6.5</b> for TU/e (min 6.0 each), NTU (W &amp; S 6.5), HKU (W &amp; S 6.0), Toronto (no band below 6.0), Waterloo (W &amp; S 6.5, R &amp; L 6.0), Purdue (min 6.0 each). Northeastern has no minimum, but admitted students typically score IELTS 7.5–8.0. Check each page before booking.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq7">Why is MIT only a lottery ticket?</button>
+          <div class="faq-a" id="faq7" hidden>MIT is one of the most selective universities in the world — strong grades are not enough; it needs SAT/ACT, essays, recommendations and an interview, and admits very few international students. But it is <b>need-blind and full-need</b>: families under US$200k income attend tuition-free. So we apply separately as a lottery ticket and do not rely on it.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>Maths, Shortlisted — Talk with parents.</strong> Final 12 · 1–2 per country · facts checked 18 Dec 2026 · MYR at 16 Dec 2026 FX. Estimates marked; 2027-cycle dates shift +1 year for 2028 entry.</p>
+      <p><a href="https://andrewung2009.github.io/maths-deck-2028/">Open the full 19-slide phone deck →</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+    const toastEl = document.getElementById("toast");
+    let timer = null;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(() => toastEl.classList.remove("show"), 1600);
+    }
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const url = location.href.split("#")[0];
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(url);
+        else {
+          const ta = document.createElement("textarea");
+          ta.value = url; ta.style.position = "fixed"; ta.style.left = "-9999px";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          ta.remove();
+        }
+        toast("Link copied ✓");
+      } catch (e) { toast("Copy failed — copy the address bar"); }
+    });
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const open = btn.getAttribute("aria-expanded") === "true";
+        const panel = document.getElementById(btn.getAttribute("aria-controls"));
+        btn.setAttribute("aria-expanded", String(!open));
+        if (panel) panel.hidden = open;
+      });
+    });
+  })();
+  </script>
+  <script>
+  // Offline support: works after first visit (and from Home Screen) via sw.js.
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+  }
+  </script>
+</body>
+</html>

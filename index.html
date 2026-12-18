@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe5">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Phone presentation deck for the locked BSc Mathematics final shortlist, 2028 entry.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Maths 12">
+  <title>Final Shortlist · Phone Deck</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --paper-2: #fbf8f1;
+      --paper-3: #ece5d7;
+      --ink: #191c1a;
+      --muted: #5c605a;
+      --faint: #8a8d85;
+      --line: #d7cfbf;
+      --line-strong: #b9af9b;
+      --accent: #c64f2b;
+      --accent-dark: #9e3a1c;
+      --accent-soft: #f6e2d8;
+      --green: #1f4d44;
+      --green-soft: #dcebe4;
+      --gold: #8b641a;
+      --gold-soft: #f4ead2;
+      --red: #8a3434;
+      --red-soft: #f3dedb;
+      --blue: #2f4f6f;
+      --blue-soft: #e1e8f0;
+      --card: #fbf8f1;
+      --card-2: #fffdf8;
+      --shadow: 0 1px 0 rgba(25, 28, 26, .04), 0 14px 34px -22px rgba(25, 28, 26, .38);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+      --header-h: 58px;
+      --controls-h: 112px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111513;
+        --paper-2: #1a201d;
+        --paper-3: #242c28;
+        --ink: #f3eee2;
+        --muted: #b2b8ae;
+        --faint: #858d84;
+        --line: #303a34;
+        --line-strong: #4b5a51;
+        --accent: #e98764;
+        --accent-dark: #f0a487;
+        --accent-soft: #3a241d;
+        --green: #8fd3c3;
+        --green-soft: #1d3a33;
+        --gold: #e5c07b;
+        --gold-soft: #3a3020;
+        --red: #f0a19a;
+        --red-soft: #3b2222;
+        --blue: #a9c7e6;
+        --blue-soft: #20303f;
+        --card: #1a201d;
+        --card-2: #202824;
+        --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 16px 40px -24px rgba(0, 0, 0, .8);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--paper);
+      background-image: radial-gradient(circle at 1px 1px, rgba(25, 28, 26, .05) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .045) 1px, transparent 0); }
+    }
+    button { font: inherit; color: inherit; }
+    a { color: var(--accent-dark); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    [hidden] { display: none !important; }
+
+    /* ---------- app shell ---------- */
+    .app {
+      height: 100vh;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      overflow: hidden;
+    }
+    .topbar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      min-height: calc(var(--header-h) + env(safe-area-inset-top));
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--serif); font-weight: 600; font-size: 1rem; letter-spacing: -.01em;
+      white-space: nowrap; overflow: hidden; min-width: 0; flex: 1 1 auto;
+    }
+    .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px; flex: 0 0 auto;
+      display: grid; place-items: center; background: var(--ink); color: var(--paper-2);
+      font-family: var(--serif); font-size: 1.05rem; line-height: 1;
+    }
+    .brand em { font-style: normal; color: var(--accent); }
+    .mode-switch {
+      display: inline-flex; background: var(--paper-3); border: 1px solid var(--line);
+      border-radius: 999px; padding: 3px; flex: 0 0 auto;
+    }
+    .mode-btn {
+      border: 0; background: transparent; cursor: pointer;
+      padding: 6px 11px; border-radius: 999px; font-size: .76rem; font-weight: 700;
+      letter-spacing: .02em; color: var(--muted); transition: background .15s ease, color .15s ease;
+      min-height: 30px;
+    }
+    .mode-btn.active { background: var(--ink); color: var(--paper-2); }
+    .progress-track {
+      position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+      background: transparent; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 6.25%; background: var(--accent);
+      border-radius: 0 3px 3px 0; transition: width .25s ease;
+    }
+
+    /* ---------- stage & slides ---------- */
+    .stage {
+      position: relative; min-height: 0; overflow: hidden;
+      touch-action: pan-y;
+    }
+    .slide {
+      position: absolute; inset: 0;
+      overflow-y: auto; overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 0 0 calc(24px + env(safe-area-inset-bottom));
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateX(calc(var(--dir, 1) * 34px));
+      transition: opacity .24s ease, transform .28s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .28s;
+    }
+    .slide.active {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateX(0);
+      transition: opacity .24s ease, transform .28s cubic-bezier(.2, .7, .2, 1), visibility 0s;
+    }
+    .slide-inner {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: 18px 16px 8px;
+    }
+    @media (min-width: 700px) {
+      .slide-inner { padding: 30px 28px 12px; }
+    }
+
+    /* ---------- typography ---------- */
+    .eyebrow {
+      margin: 0 0 6px; font-size: .68rem; font-weight: 800; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--accent-dark);
+    }
+    .slide h1 {
+      font-family: var(--serif); font-weight: 600; letter-spacing: -.025em; line-height: 1.08;
+      margin: 0 0 8px; font-size: clamp(1.72rem, 7vw, 2.5rem);
+    }
+    .slide h2 {
+      font-family: var(--serif); font-weight: 600; font-size: 1.08rem; line-height: 1.2;
+      margin: 0 0 7px; letter-spacing: -.01em;
+    }
+    .slide p { margin: 0 0 10px; }
+    .lede { color: var(--muted); font-size: .98rem; }
+    .degree { color: var(--muted); font-size: 1.02rem; margin: 0 0 14px; }
+    .small { font-size: .8rem; color: var(--muted); }
+    .tiny { font-size: .72rem; color: var(--faint); }
+
+    /* ---------- cards & sections ---------- */
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+      padding: 15px; box-shadow: var(--shadow); margin: 0 0 12px;
+    }
+    .sec {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 13px 14px 11px; margin: 0 0 10px;
+    }
+    .sec h2 { color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .sec h2 .ico { color: var(--accent); font-size: .95rem; line-height: 1; }
+    .sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+    .sec li {
+      position: relative; padding-left: 17px; font-size: .93rem; line-height: 1.45;
+      color: color-mix(in srgb, var(--ink) 90%, var(--muted));
+    }
+    .sec li::before {
+      content: ""; position: absolute; left: 2px; top: .52em;
+      width: 6px; height: 6px; border-radius: 2px; background: var(--accent); opacity: .8;
+      transform: rotate(45deg);
+    }
+    .sec li strong { color: var(--ink); font-weight: 700; }
+    .sec.watch { background: color-mix(in srgb, var(--gold-soft) 55%, var(--card)); border-color: color-mix(in srgb, var(--gold) 28%, var(--line)); }
+    .sec.watch li::before { background: var(--gold); }
+    .sec.watch h2 .ico { color: var(--gold); }
+    .facts-sec { background: color-mix(in srgb, var(--blue-soft) 38%, var(--card)); border-color: color-mix(in srgb, var(--blue) 24%, var(--line)); }
+    .facts-sec h2 .ico { color: var(--blue); }
+    .facts-sec h2 .tiny { font-weight: 500; letter-spacing: 0; text-transform: none; margin-left: auto; }
+    .facts-grid { margin: 0; display: grid; gap: 5px; }
+    .facts-grid > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+    .facts-grid dt { font-size: .59rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; line-height: 1.35; }
+    .facts-grid dd { margin: 0; font-size: .82rem; line-height: 1.35; color: var(--ink); font-weight: 500; }
+
+    /* comparison slides */
+    .cmp-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 0 0 6px; box-shadow: var(--shadow); }
+    .cmp-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .cmp-name { font-weight: 800; font-size: .86rem; line-height: 1.25; }
+    .cmp-years { flex: 0 0 auto; background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 2px 8px; font-size: .68rem; font-weight: 800; white-space: nowrap; }
+    .cmp-degree { display: block; font-size: .7rem; color: var(--muted); margin: 1px 0 5px; }
+    .cmp-line { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 7px; align-items: baseline; font-size: .78rem; line-height: 1.38; margin: 0 0 3px; }
+    .cmp-line .k { font-size: .56rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+    .cmp-line .v { color: var(--ink); }
+    .cmp-basis { display: inline-block; margin-left: 4px; border-radius: 5px; padding: 1px 5px; font-size: .58rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
+    .cmp-basis.off { background: var(--green-soft); color: var(--green); }
+    .cmp-basis.est { background: var(--gold-soft); color: var(--gold); }
+    .cmp-basis.ver { background: var(--red-soft); color: var(--red); }
+    .cmp-usa { background: var(--card-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 10px 12px; margin: 2px 0 10px; font-size: .78rem; line-height: 1.45; }
+    .cmp-usa b { font-weight: 750; }
+    .cmp-usa .u-row { padding: 4px 0; border-top: 1px dashed var(--line); }
+    .cmp-usa .u-row:first-of-type { border-top: 0; padding-top: 0; }
+
+    /* scorecard */
+    .score-row { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 9px 11px; margin: 0 0 8px; box-shadow: var(--shadow); }
+    .score-top { display: flex; align-items: baseline; gap: 7px; margin-bottom: 5px; }
+    .score-rank { width: 20px; height: 20px; flex: 0 0 auto; border-radius: 6px; display: grid; place-items: center; background: var(--paper-3); font-family: var(--serif); font-size: .74rem; font-weight: 600; align-self: center; }
+    .score-row.top3 .score-rank { background: var(--green-soft); color: var(--green); }
+    .score-name { flex: 1 1 auto; min-width: 0; font-weight: 750; font-size: .84rem; line-height: 1.25; }
+    .score-total { flex: 0 0 auto; font-family: var(--serif); font-weight: 600; font-size: 1.02rem; color: var(--ink); }
+    .score-track { height: 6px; border-radius: 999px; background: var(--paper-3); overflow: hidden; margin-bottom: 6px; }
+    .score-fill { display: block; height: 100%; width: calc(var(--w) * 1%); border-radius: 999px; background: var(--accent); }
+    .score-row.top3 .score-fill { background: var(--green); }
+    .score-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .score-chip { display: inline-flex; align-items: baseline; gap: 3px; background: var(--paper-3); border-radius: 6px; padding: 2px 5px; font-size: .68rem; line-height: 1.3; }
+    .score-chip b { font-size: .55rem; text-transform: uppercase; letter-spacing: .05em; opacity: .72; font-weight: 800; }
+    .score-chip.low { background: var(--red-soft); color: var(--red); }
+    .score-chip.high { background: var(--green-soft); color: var(--green); }
+
+    /* bench slide */
+    .bench-card { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; margin: 0 0 8px; box-shadow: var(--shadow); }
+    .bench-card .b-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 1px; }
+    .bench-card .b-name { font-weight: 800; font-size: .9rem; line-height: 1.25; }
+    .bench-card .b-cost { font-family: var(--serif); font-weight: 600; font-size: .92rem; white-space: nowrap; color: var(--green); }
+    .bench-card .b-meta { display: block; font-size: .7rem; color: var(--muted); margin-bottom: 4px; }
+    .bench-card .b-catch { margin: 0; font-size: .79rem; line-height: 1.4; color: color-mix(in srgb, var(--ink) 88%, var(--muted)); }
+    .bench-more { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 4px 12px; margin: 0 0 10px; box-shadow: var(--shadow); }
+    .bench-more .bm-row { padding: 7px 0; border-top: 1px dashed var(--line); font-size: .8rem; line-height: 1.4; }
+    .bench-more .bm-row:first-child { border-top: 0; }
+    .bench-more b { font-size: .82rem; }
+    .bench-more .bm-cost { font-weight: 700; color: var(--green); white-space: nowrap; }
+
+    .slide-topline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 9px;
+    }
+    .tier {
+      display: inline-flex; align-items: center; gap: 5px; border-radius: 999px;
+      padding: 4px 9px; font-size: .62rem; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; line-height: 1.2; border: 1px solid transparent;
+    }
+    .tier.core { background: var(--green-soft); color: var(--green); border-color: color-mix(in srgb, var(--green) 25%, transparent); }
+    .tier.challenger { background: var(--gold-soft); color: var(--gold); border-color: color-mix(in srgb, var(--gold) 25%, transparent); }
+    .tier.lottery { background: var(--accent-soft); color: var(--accent-dark); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+    .meta-chip { font-size: .74rem; font-weight: 600; color: var(--muted); }
+
+    /* stat tiles */
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 0 12px; }
+    .stat {
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 13px;
+      padding: 11px 12px; box-shadow: var(--shadow); min-width: 0;
+    }
+    .stat .lbl { display: block; font-size: .62rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .stat strong { display: block; font-family: var(--serif); font-weight: 600; font-size: clamp(1.12rem, 4.4vw, 1.42rem); line-height: 1.12; letter-spacing: -.015em; overflow-wrap: anywhere; }
+    .stat .sub { display: block; margin-top: 4px; font-size: .72rem; line-height: 1.38; color: var(--muted); }
+    .verdict-good strong { color: var(--green); }
+    .verdict-mid strong { color: var(--gold); }
+    .verdict-reach strong { color: var(--accent-dark); }
+
+    /* extra callouts */
+    .routes { display: grid; gap: 8px; margin: 0 0 12px; }
+    .route {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline;
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    }
+    .route .r-name { font-size: .66rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+    .route .r-cost { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
+    .route .r-note { grid-column: 1 / -1; font-size: .78rem; color: var(--muted); }
+    .route.grant { border-color: color-mix(in srgb, var(--green) 32%, var(--line)); background: color-mix(in srgb, var(--green-soft) 45%, var(--card-2)); }
+    .route.nogrant { border-color: color-mix(in srgb, var(--gold) 32%, var(--line)); }
+    .payback {
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 13px;
+      padding: 12px; margin: 0 0 12px;
+    }
+    .payback h3 { margin: 0 0 2px; font-family: var(--serif); font-size: 1rem; }
+    .payback .disclaimer { font-size: .72rem; color: var(--accent-dark); font-weight: 700; margin: 0 0 8px; }
+    .pay-table { display: grid; gap: 5px; }
+    .pay-row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: .85rem; padding: 5px 0; border-top: 1px dashed var(--line); }
+    .pay-row:first-child { border-top: 0; }
+    .pay-row b { font-weight: 700; }
+    .pay-row .net { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; color: var(--accent-dark); white-space: nowrap; }
+    .note-box {
+      background: var(--paper-3); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0;
+      padding: 10px 12px; font-size: .84rem; color: var(--muted); margin: 0 0 12px;
+    }
+    .note-box strong { color: var(--ink); }
+
+    /* links */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-link {
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+      background: var(--paper-2); border: 1px solid var(--line-strong); color: var(--ink);
+      border-radius: 999px; padding: 7px 11px; font-size: .79rem; font-weight: 650; line-height: 1.2;
+      min-height: 36px;
+    }
+    .chip-link .arr { color: var(--accent); font-size: .8em; }
+    .chip-link:active { background: var(--paper-3); }
+
+    /* discussion card */
+    .discuss { display: none; margin: 4px 0 12px; }
+    body.mode-discuss .discuss { display: block; }
+    .discuss-card {
+      background: var(--blue-soft); border: 1px solid color-mix(in srgb, var(--blue) 30%, var(--line));
+      border-radius: 15px; padding: 13px 14px; box-shadow: var(--shadow);
+    }
+    .discuss-card .eyebrow { color: var(--blue); margin-bottom: 5px; }
+    .discuss-card h2 { color: var(--blue); margin-bottom: 7px; }
+    .discuss-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .discuss-card li {
+      position: relative; padding-left: 20px; font-size: .93rem; line-height: 1.45; font-weight: 500;
+    }
+    .discuss-card li::before {
+      content: "?"; position: absolute; left: 0; top: .02em; width: 15px; height: 15px;
+      border-radius: 50%; background: var(--blue); color: var(--card); font-size: .66rem;
+      font-weight: 800; display: grid; place-items: center; line-height: 1;
+    }
+    body.mode-discuss .mode-hint { display: block; }
+    .mode-hint { display: none; margin: 0 0 12px; font-size: .76rem; font-weight: 600; color: var(--blue); }
+    body.mode-discuss .hero-mini .subtitle { color: var(--blue); }
+
+    /* ---------- cover / generic slides ---------- */
+    .cover { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 12px; padding-bottom: 20px; }
+    .cover .cover-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-dark); margin: 0 0 10px; }
+    .cover h1 { font-size: clamp(2.5rem, 11vw, 4rem); margin: 0 0 10px; }
+    .cover .cover-sub { font-family: var(--serif); font-size: clamp(1.15rem, 4.6vw, 1.5rem); line-height: 1.28; color: var(--ink); margin: 0 0 16px; }
+    .cover .cover-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+      background: var(--paper-2); border: 1px solid var(--line); font-size: .74rem; font-weight: 650; color: var(--muted);
+    }
+    .cover-rule { height: 3px; width: 58px; background: var(--accent); border-radius: 3px; margin: 0 0 18px; }
+    .cover-hint { display: block; font-size: .82rem; line-height: 1.55; color: var(--muted); font-weight: 500; }
+    .cover-hint .swipe-ico { font-size: 1.05rem; margin-right: 4px; }
+    .cover-hint b { color: var(--ink); }
+
+    .fact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 0 12px; }
+    .fact {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px; box-shadow: var(--shadow);
+    }
+    .fact .f-ico { font-size: 1rem; color: var(--accent); margin-bottom: 4px; display: block; }
+    .fact strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.08rem; line-height: 1.2; margin-bottom: 3px; letter-spacing: -.01em; }
+    .fact span { display: block; font-size: .76rem; line-height: 1.4; color: var(--muted); }
+    .fact.wide { grid-column: 1 / -1; }
+
+    .group { margin: 0 0 13px; }
+    .group-head { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; }
+    .group-head h2 { margin: 0; font-size: 1.02rem; }
+    .group-head .g-count { font-size: .7rem; font-weight: 700; color: var(--muted); }
+    .uni-list { display: grid; gap: 6px; }
+    .uni-row {
+      display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 9px 10px; text-decoration: none; color: var(--ink); box-shadow: 0 1px 0 rgba(25, 28, 26, .03);
+    }
+    .uni-row:active { background: var(--paper-3); }
+    .uni-row .num {
+      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      font-family: var(--serif); font-size: .84rem; font-weight: 600;
+      background: var(--paper-3); color: var(--ink);
+    }
+    .uni-row.core .num { background: var(--green-soft); color: var(--green); }
+    .uni-row.challenger .num { background: var(--gold-soft); color: var(--gold); }
+    .uni-row.lottery .num { background: var(--accent-soft); color: var(--accent-dark); }
+    .uni-row .u-main { min-width: 0; }
+    .uni-row .u-name { display: block; font-weight: 700; font-size: .88rem; line-height: 1.22; overflow-wrap: anywhere; }
+    .uni-row .u-sub { display: block; font-size: .72rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+    .uni-row .u-cost { text-align: right; font-family: var(--serif); font-weight: 600; font-size: .86rem; line-height: 1.15; white-space: nowrap; }
+    .uni-row .u-cost small { display: block; font-family: var(--sans); font-weight: 600; font-size: .6rem; color: var(--muted); letter-spacing: .02em; }
+
+    /* admission groups */
+    .admit-group { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; margin: 0 0 10px; box-shadow: var(--shadow); }
+    .admit-group.good { border-left: 4px solid var(--green); }
+    .admit-group.mid { border-left: 4px solid var(--gold); }
+    .admit-group.reach { border-left: 4px solid var(--accent); }
+    .admit-group h2 { display: flex; align-items: center; gap: 6px; margin: 0 0 7px; font-size: 1rem; }
+    .admit-group.good h2 { color: var(--green); }
+    .admit-group.mid h2 { color: var(--gold); }
+    .admit-group.reach h2 { color: var(--accent-dark); }
+    .admit-item { padding: 7px 0; border-top: 1px dashed var(--line); font-size: .86rem; line-height: 1.42; }
+    .admit-item:first-of-type { border-top: 0; padding-top: 0; }
+    .admit-item b { font-weight: 700; }
+    .admit-item .u-note { color: var(--muted); }
+
+    /* course rows */
+    .course-row { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; margin: 0 0 8px; box-shadow: var(--shadow); }
+    .course-row .c-head { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+    .course-row .c-name { font-weight: 800; font-size: .9rem; }
+    .course-row .c-tier { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+    .course-row.core .c-tier { background: var(--green); }
+    .course-row.challenger .c-tier { background: var(--gold); }
+    .course-row.lottery .c-tier { background: var(--accent); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 5px; }
+    .tag { display: inline-flex; align-items: baseline; gap: 4px; border-radius: 7px; padding: 3px 7px; font-size: .71rem; line-height: 1.3; background: var(--paper-3); }
+    .tag b { font-size: .58rem; letter-spacing: .07em; text-transform: uppercase; opacity: .75; font-weight: 800; }
+    .tag.pure { background: var(--green-soft); color: var(--green); }
+    .tag.applied { background: var(--blue-soft); color: var(--blue); }
+    .tag.none { background: var(--red-soft); color: var(--red); }
+    .tag.deep { background: var(--gold-soft); color: var(--gold); }
+    .course-row .c-note { font-size: .78rem; color: var(--muted); line-height: 1.4; }
+
+    /* costs bars */
+    .cost-chart { margin: 4px 0 10px; display: grid; gap: 9px; }
+    .cost-row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; box-shadow: var(--shadow); }
+    .cost-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+    .cost-name { font-weight: 750; font-size: .84rem; line-height: 1.25; }
+    .cost-name small { display: block; font-weight: 500; font-size: .68rem; color: var(--muted); }
+    .cost-val { font-family: var(--serif); font-weight: 600; font-size: .95rem; white-space: nowrap; }
+    .bar-track { position: relative; height: 9px; background: var(--paper-3); border-radius: 999px; overflow: hidden; }
+    .bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; left: calc(var(--lo) * 1%); width: calc((var(--hi) - var(--lo)) * 1%); min-width: 5px; }
+    .cost-row.core .bar-fill { background: var(--green); }
+    .cost-row.challenger .bar-fill { background: var(--gold); }
+    .cost-row.lottery .bar-fill { background: var(--accent); }
+    .cost-row.over .bar-fill { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, color-mix(in srgb, var(--accent) 55%, transparent) 4px 8px); }
+    .bar-track .budget-mark { position: absolute; top: -2px; bottom: -2px; left: 80%; width: 2px; background: var(--ink); opacity: .55; z-index: 2; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .7rem; color: var(--muted); margin: 2px 0 10px; }
+    .chart-legend .lg { display: inline-flex; align-items: center; gap: 5px; }
+    .chart-legend .sw { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+    .chart-legend .sw.core { background: var(--green); } .chart-legend .sw.challenger { background: var(--gold); } .chart-legend .sw.lottery { background: var(--accent); }
+    .chart-legend .sw.mark { width: 2px; height: 11px; border-radius: 0; background: var(--ink); opacity: .6; }
+
+    /* checklist */
+    .checklist { display: grid; gap: 7px; margin: 0 0 11px; }
+    .check-item {
+      display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px;
+      cursor: pointer; box-shadow: var(--shadow); transition: opacity .15s ease, background .15s ease;
+    }
+    .check-item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line-strong);
+      display: grid; place-items: center; margin-top: 1px; background: var(--card-2);
+      font-size: .78rem; color: transparent; font-weight: 800; transition: all .15s ease;
+    }
+    .check-item input:checked + .check-box { background: var(--green); border-color: var(--green); color: var(--paper-2); }
+    .check-item input:focus-visible + .check-box { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .check-item.done { background: color-mix(in srgb, var(--green-soft) 28%, var(--card)); border-color: color-mix(in srgb, var(--green) 22%, var(--line)); }
+    .check-item.done .check-text { opacity: 1; text-decoration: none; }
+    .check-text { font-size: .86rem; line-height: 1.42; }
+    .check-text b { font-weight: 750; }
+    .check-progress {
+      display: flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 650; color: var(--muted); margin: 0 0 9px;
+    }
+    .check-progress .cp-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--paper-3); overflow: hidden; }
+    .check-progress .cp-fill { height: 100%; width: 0%; background: var(--green); transition: width .2s ease; }
+
+    /* next steps */
+    .next-grid { display: grid; gap: 8px; margin: 0 0 12px; }
+    .next-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; box-shadow: var(--shadow); }
+    .next-item .n-ico { width: 28px; height: 28px; border-radius: 9px; background: var(--paper-3); display: grid; place-items: center; font-size: .86rem; }
+    .next-item b { display: block; font-size: .87rem; line-height: 1.3; }
+    .next-item span { display: block; font-size: .78rem; color: var(--muted); line-height: 1.4; }
+    .closing-rule { height: 1px; background: var(--line); margin: 15px 0 11px; }
+    .closing { font-family: var(--serif); font-size: 1.1rem; line-height: 1.35; color: var(--ink); margin: 0 0 8px; }
+    .closing em { color: var(--accent); font-style: normal; }
+
+    /* ---------- bottom controls ---------- */
+    .controls {
+      position: relative; z-index: 20;
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 0 12px calc(9px + env(safe-area-inset-bottom));
+      min-height: calc(var(--controls-h) + env(safe-area-inset-bottom));
+    }
+    .ctrl-progress { height: 3px; margin: 0 -12px 8px; background: var(--paper-3); overflow: hidden; }
+    .ctrl-progress-fill { height: 100%; width: 6.25%; background: var(--accent); transition: width .25s ease; }
+    .ctrl-row { display: flex; align-items: center; gap: 7px; max-width: 760px; margin: 0 auto; }
+    .nav-btn {
+      flex: 0 0 auto; width: 46px; height: 44px; border-radius: 12px; border: 1px solid var(--line-strong);
+      background: var(--paper-2); display: grid; place-items: center; font-size: 1.25rem; cursor: pointer;
+      transition: transform .1s ease, background .12s ease, opacity .12s ease;
+    }
+    .nav-btn:active { transform: scale(.96); }
+    .nav-btn.primary { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+    .nav-btn:disabled { opacity: .32; pointer-events: none; }
+    .ctrl-counter { flex: 0 0 auto; font-size: .78rem; font-weight: 700; color: var(--muted); min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+    .ctrl-spacer { flex: 1 1 auto; }
+    .pill-btn {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 44px; padding: 0 11px; border-radius: 12px; border: 1px solid var(--line-strong);
+      background: var(--paper-2); font-size: .78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .pill-btn:active { background: var(--paper-3); }
+    .pill-btn.speaking { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pill-btn .long { display: none; }
+    @media (min-width: 430px) { .pill-btn .long { display: inline; } .pill-btn { padding: 0 13px; } }
+    @media (min-width: 700px) { .ctrl-row { gap: 9px; } .nav-btn { width: 52px; } }
+
+    /* ---------- contents sheet ---------- */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(10, 14, 12, .55);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease;
+      backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      position: fixed; z-index: 61; left: 0; right: 0; bottom: 0;
+      max-height: 86vh; max-height: 86dvh;
+      background: var(--paper); border-top-left-radius: 22px; border-top-right-radius: 22px;
+      border: 1px solid var(--line); border-bottom: 0;
+      box-shadow: 0 -18px 50px rgba(0, 0, 0, .25);
+      transform: translateY(102%); transition: transform .26s cubic-bezier(.2, .75, .2, 1);
+      display: flex; flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .sheet.open { transform: translateY(0); }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px; flex: 0 0 auto; }
+    .sheet-head h2 { margin: 0; font-family: var(--serif); font-size: 1.28rem; letter-spacing: -.02em; }
+    .sheet-close { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper-2); cursor: pointer; font-size: 1.05rem; }
+    .sheet-list { overflow-y: auto; padding: 4px 12px 16px; -webkit-overflow-scrolling: touch; }
+    .sheet-group { margin: 0 0 9px; }
+    .sheet-group-title { margin: 8px 5px 4px; font-size: .64rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--faint); }
+    .toc-item {
+      width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+      background: transparent; border: 0; text-align: left; padding: 9px 7px; border-radius: 11px; cursor: pointer; color: var(--ink);
+    }
+    .toc-item:active { background: var(--paper-3); }
+    .toc-item.current { background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
+    .toc-num { width: 26px; height: 26px; border-radius: 8px; background: var(--paper-3); display: grid; place-items: center; font-family: var(--serif); font-size: .78rem; font-weight: 600; }
+    .toc-item.t-core .toc-num { background: var(--green-soft); color: var(--green); }
+    .toc-item.t-challenger .toc-num { background: var(--gold-soft); color: var(--gold); }
+    .toc-item.t-lottery .toc-num { background: var(--accent-soft); color: var(--accent-dark); }
+    .toc-title { display: block; font-size: .86rem; font-weight: 700; line-height: 1.25; }
+    .toc-sub { display: block; font-size: .7rem; color: var(--muted); margin-top: 1px; line-height: 1.3; }
+    .toc-meta { font-size: .68rem; color: var(--muted); white-space: nowrap; font-weight: 650; }
+
+    /* toast */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(var(--controls-h) + env(safe-area-inset-bottom) + 12px);
+      transform: translate(-50%, 8px); z-index: 80; background: var(--ink); color: var(--paper-2);
+      font-size: .78rem; font-weight: 600; padding: 8px 13px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+    @media print { body { background: #fff; } .topbar, .controls, .sheet, .sheet-backdrop { display: none !important; } .slide { position: static; opacity: 1; visibility: visible; transform: none; page-break-after: always; } }
+  </style>
+</head>
+<body class="mode-present">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" aria-label="Maths, Shortlisted — final shortlist phone deck">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span>Maths, <em>Shortlisted</em></span>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Reading mode">
+        <button type="button" class="mode-btn active" data-mode="present" aria-pressed="true">Present</button>
+        <button type="button" class="mode-btn" data-mode="discuss" aria-pressed="false">Discuss</button>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="topProgress"></div></div>
+    </header>
+
+    <main class="stage" id="stage" aria-live="polite"></main>
+
+    <footer class="controls" aria-label="Slide controls">
+      <div class="ctrl-progress" aria-hidden="true"><div class="ctrl-progress-fill" id="bottomProgress"></div></div>
+      <div class="ctrl-row">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous slide">←</button>
+        <button type="button" class="pill-btn" id="tocBtn" aria-label="Open contents">☰ <span class="long">Contents</span></button>
+        <span class="ctrl-counter" id="counter" aria-label="Slide number">1 / 16</span>
+        <span class="ctrl-spacer"></span>
+        <button type="button" class="pill-btn" id="speakBtn" aria-label="Read this slide aloud" aria-pressed="false">🔊 <span class="long" id="speakLabel">Read aloud</span></button>
+        <button type="button" class="nav-btn primary" id="nextBtn" aria-label="Next slide">→</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <section class="sheet" id="contentsSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Contents</h2>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="Close contents">✕</button>
+    </div>
+    <nav class="sheet-list" id="sheetList" aria-label="Jump to slide"></nav>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    /* ============================================================
+       DATA
+       ============================================================ */
+    const UNIS = [
+      {
+        id: "groningen", n: 1, tier: "core", tierLabel: "CORE · #1", section: "Core three",
+        name: "University of Groningen", degree: "BSc Mathematics",
+        place: "Groningen, Netherlands", length: "3 years",
+        cost: "RM143–152k", costUnit: "/yr",
+        costNote: "€19,800 tuition + est. €12–14k living",
+        perSem: "≈ RM71.5–76k per semester",
+        verdict: "Likely offer", verdictTone: "good",
+        verdictLabel: "Admission · A*AA–AAB",
+        verdictNote: "Safest core: requirements-based, no published grade cut-off",
+        why: [
+          "Your #1 from the forced choices — small cohort, close teaching",
+          "Pure & applied share year 1 — choose after year 1",
+          "Physics flavour: Mechanics & Relativity for Mathematicians",
+          "Maths + Physics double degree possible (~4 years recommended)"
+        ],
+        course: [
+          "Year 1: Analysis, Calculus 1–2, Linear Algebra 1–2, Linear Systems, Probability, Scientific Programming, Graph Theory, Sets & Numbers, Mechanics & Relativity, First-year Project",
+          "Years 2–3: Algebra, Complex Analysis, Functional Analysis, Group Theory, PDEs, Numerical Maths, Statistics, research project",
+          "Best pure + applied + stats balance of the core three"
+        ],
+        admission: [
+          "Requirements-based: A-levels are considered vwo-equivalent; sufficient Mathematics required; Admissions Board decides",
+          "Likely your safest core offer — confirm subject fit with Admissions"
+        ],
+        facts: [
+          ["Price basis", "Per year · 2 semesters (~20 wks each; 60 EC/yr) · ≈ half per semester"],
+          ["Tuition", "€19,800 (2026/27 & 2027/28) ≈ RM88.9k"],
+          ["English", "Exempt with 3 British A-levels A*–C; else IELTS 6.0 overall (min 6.0 each band) / TOEFL 80 (2027/28)"],
+          ["Deadline", "1 May (non-EU, September start) · early-bird Oct–Feb ≈ 15 working days"],
+          ["A-level rule", "VWO-equivalent + sufficient Mathematics; Admissions Board decides"],
+          ["Funding / co-op", "Limited non-EU bachelor scholarships · no built-in co-op"]
+        ],
+        watchouts: [
+          "Tight Dutch housing", "Far from Asia (~12h travel)",
+          "Modest brand recognition in Asian HR without a master's",
+          "Limited scholarships for non-EU bachelor's students"
+        ],
+        links: [
+          ["Programme", "https://www.rug.nl/bachelors/mathematics/#:~:text=three%2Dyear%20international%20Bachelor%27s%20programme%20in%20Mathematics"],
+          ["Double degree", "https://www.rug.nl/fse/education/programmes/double-degree-math-phys/double-degree-mathematics-physics#:~:text=study%20both%20Mathematics%20and%20Physics"],
+          ["Admissions", "https://www.rug.nl/education/application-enrolment-tuition-fees/admission/non-dutch-qualification/bachelor/bachelor-entry-requirements/#:~:text=considered%20equivalent%20to%20the%20Dutch%20pre%2Duniversity%20diploma"],
+          ["English requirements", "https://www.rug.nl/education/application-enrolment-tuition-fees/admission/non-dutch-qualification/bachelor/bachelor-entry-requirements/language-requirements-and-exemptions#:~:text=Language%20requirements%20per%20faculty"],
+          ["Tuition", "https://www.rug.nl/education/application-enrolment-tuition-fees/tuition-fee/bachelor#:~:text=%E2%82%AC%2019%2C800"],
+          ["Fees & funding", "https://www.rug.nl/education/application-enrolment-tuition-fees/#:~:text=Application%20deadlines%202027%2D2028"]
+        ],
+        discuss: [
+          "How much does keeping pure maths open after year 1 matter to you?",
+          "Would you consider the Maths + Physics double degree (~4 years), or keep it single?"
+        ]
+      },
+      {
+        id: "canterbury", n: 2, tier: "core", tierLabel: "CORE · #2", section: "Core three",
+        name: "University of Canterbury", degree: "BSc Mathematics (single major)",
+        place: "Christchurch, New Zealand", length: "3 years · 360 pts · Feb & Jul intakes",
+        cost: "RM149–158k", costUnit: "/yr",
+        costNote: "NZ$47,230 (2028) + SSF ~NZ$1,285 + est. NZ$18–22k living",
+        perSem: "≈ RM74.5–79k per semester",
+        verdict: "Likely realistic", verdictTone: "good",
+        verdictLabel: "Admission · A*AA–AAB",
+        verdictNote: "Above expected threshold — verify with UC checker",
+        why: [
+          "Small classes and close teaching",
+          "Flexible BSc; single Mathematics major (your pick over double majors)",
+          "Near-identical cost to Groningen",
+          "Could add a second major/minor later: Statistics, Finance, CS, Physics"
+        ],
+        course: [
+          "100-level: MATH103 Mathematics 1B + one other 100-level MATH",
+          "200-level: choose 3 — ODE, discrete maths & cryptography, analysis, multivariable calculus, linear algebra",
+          "300-level: four MATH papers (+ two MATH/STAT for postgraduate intent)",
+          "Research projects within UC and with industry",
+          "Pure + applied + statistics — less mandatory pure depth than Groningen"
+        ],
+        admission: [
+          "UE equivalent via CIE rank score ≥120 + min D in ≥3 A-levels (A*AA = 380)",
+          "Open entry with UE; some courses have limited entry",
+          "Use UC's admission requirements checker to confirm subject requirements"
+        ],
+        facts: [
+          ["Price basis", "Per year · 2 semesters (Sem 1 Feb–Jun, Sem 2 Jul–Nov; 120 pts/yr) · ≈ half per sem"],
+          ["Tuition", "NZ$44,980 (2027) / NZ$47,230 (2028) + Student Services Fee ~NZ$1,285"],
+          ["English", "IELTS 6.0 overall (min 5.5 in each band)"],
+          ["Deadline", "Apply by 1 Dec (Sem 1, Feb start) / 1 May (Sem 2, Jul start) — official advice"],
+          ["A-level rule", "UE equivalent: CIE rank score ≥120 + min D in ≥3 A-levels (A*AA = 380)"],
+          ["Scholarships", "UC offers a range of scholarships every year — academic, sporting, hardship"]
+        ],
+        watchouts: [
+          "Housing and living costs in Christchurch can vary",
+          "New Zealand is far from Asia", "Lower global brand than Groningen",
+          "Christchurch has a smaller job market"
+        ],
+        links: [
+          ["Programme (BSc)", "https://www.canterbury.ac.nz/study/academic-study/qualifications/bachelor-of-science.html#:~:text=3%20years%20full%2Dtime%2C%20up%20to%2010%20years%20part%2Dtime"],
+          ["Mathematics subject", "https://www.canterbury.ac.nz/study/academic-study/subjects/mathematics#:~:text=Mathematics%20provides%20skills%20in%20independent%20thinking%20and%20problem%20solving"],
+          ["International fees", "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees#:~:text=Tuition%20fees%20estimate%20by%20course"],
+          ["Admission & enrolment", "https://www.canterbury.ac.nz/study/getting-started/admission-and-enrolment#:~:text=How%20to%20enrol%20as%20an%20international%20student"],
+          ["Enrol as intl student", "https://www.canterbury.ac.nz/study/getting-started/admission-and-enrolment/enrol-international-student#:~:text=Follow%20the%20steps%20to%20complete%20your%20enrolment%20as%20an%20international%20student"],
+          ["Key dates", "https://www.canterbury.ac.nz/study/study-support-info/dates-and-timetables#:~:text=Enrolment%20application%20closing%20dates"],
+          ["Scholarships", "https://www.canterbury.ac.nz/study/getting-started/scholarships#:~:text=UC%20offers%20a%20range%20of%20scholarships%20every%20year"]
+        ],
+        discuss: [
+          "Canterbury vs Auckland: which NZ option feels safer on entry and cost?",
+          "Could a second major (Stats / Finance / CS) replace the pure depth of Groningen?"
+        ]
+      },
+      {
+        id: "tue", n: 3, tier: "core", tierLabel: "CORE · #3", section: "Core three",
+        name: "TU Eindhoven", degree: "BSc Applied Mathematics",
+        place: "Eindhoven, Netherlands", length: "3 years",
+        cost: "RM155–164k", costUnit: "/yr",
+        costNote: "€22,400 (2027/28) + est. €12–14k living",
+        perSem: "≈ RM77.5–82k per semester",
+        verdict: "Likely requirements-based", verdictTone: "good",
+        verdictLabel: "Admission · A*AA–AAB",
+        verdictNote: "Confirm Maths + Physics rules and English requirement",
+        why: [
+          "Kept in core three — small programme with close supervision",
+          "Challenge-Based Learning group projects",
+          "Brainport tech region: ASML, Philips, NXP",
+          "Strong applied / modelling choice"
+        ],
+        course: [
+          "Mathematical modelling, optimisation, statistics, scientific computing",
+          "Core + free electives + non-tech (ITec) courses",
+          "Challenge-Based Learning projects each year; practicals in small groups",
+          "42 weeks × 40 hrs/yr, at least 15 hrs self-study",
+          "No pure maths track — applied from day 1"
+        ],
+        admission: [
+          "Requirements-based, not a grade competition",
+          "Dutch vwo-equivalent with Mathematics — Physics is NOT required for Applied Mathematics"
+        ],
+        facts: [
+          ["Price basis", "Per year · 2 semesters = 4 quartiles (42 wks/yr; 60 EC/yr) · ≈ half per semester"],
+          ["Tuition", "€22,400 (2027/28) ≈ RM100.6k"],
+          ["English", "IELTS 6.5 overall (min 6.0 per section) · exempt if full British curriculum (GCSE + A-levels) at an international/British school outside UK"],
+          ["Deadline", "1 May, 23:59 CET (opens 1 Oct; €100 application fee)"],
+          ["A-level rule", "VWO-equivalent + Mathematics — Physics NOT required for Applied Mathematics"],
+          ["Funding / focus", "Limited international bachelor scholarships · applied-only, no pure track"]
+        ],
+        watchouts: [
+          "Applied only from day 1 — conflicts with keeping pure maths open",
+          "Less physics flavour than Groningen",
+          "Fees higher than Groningen",
+          "Living in Eindhoven"
+        ],
+        links: [
+          ["Programme", "https://www.tue.nl/en/education/bachelor-college/bachelor-applied-mathematics#:~:text=Bachelor%20Applied%20Mathematics"],
+          ["Degree structure", "https://www.tue.nl/en/education/bachelor-college/bachelor-applied-mathematics/degree-structure"],
+          ["Department", "https://www.tue.nl/en/our-university/departments/mathematics-and-computer-science#:~:text=Mathematics%20and%20Computer%20Science"],
+          ["Admissions", "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment/programtype/bachelor/program/applied-mathematics/#:~:text=Find%20out%20here%20if%20you%20are%20eligible%20to%20the%20TU%2Fe"],
+          ["Tuition fee", "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee#:~:text=%E2%82%AC%2022%2C400"]
+        ],
+        discuss: [
+          "TU/e is applied-only — is that a deal-breaker for keeping pure maths open?",
+          "Does the Brainport tech angle outweigh the higher fee?"
+        ]
+      },
+      {
+        id: "ntu", n: 4, tier: "challenger", tierLabel: "CHALLENGER · #4", section: "Challengers",
+        name: "Nanyang Technological University", degree: "BSc Mathematical Sciences",
+        place: "Singapore", length: "4 years",
+        cost: "RM90–108k", costUnit: "/yr with grant",
+        costNote: "MOE grant + 3-year Singapore work bond",
+        perSem: "≈ RM45–54k per semester",
+        extra: `
+          <div class="routes">
+            <div class="route grant">
+              <span class="r-name">With MOE grant + 3-year bond</span>
+              <span class="r-cost">RM90–108k/yr</span>
+              <span class="r-note">≈ RM45–54k per semester · S$18,050 tuition (ASEAN rate) + living est. · 3-year Singapore work bond.</span>
+            </div>
+            <div class="route nogrant">
+              <span class="r-name">No grant · no bond</span>
+              <span class="r-cost">RM149–180k/yr</span>
+              <span class="r-note">≈ RM75–90k per semester · estimate — both routes kept.</span>
+            </div>
+          </div>`,
+        verdict: "Plausible — not safe", verdictTone: "mid",
+        verdictLabel: "Admission · A*AA–AAB",
+        verdictNote: "4 A-levels clears the rule; limited international places",
+        why: [
+          "Best Asia brand & placement among affordable options",
+          "Value benchmark — your fallback; preferred Groningen in forced choice",
+          "Four tracks: Pure (PMAS), Applied (AMAS), Statistics (STAT), Business Analytics (BA)"
+        ],
+        course: [
+          "4-year programme (129 AU); core calculus, statistics, discrete maths",
+          "Professional Attachment or Professional Internship — internship not available with Final Year Project",
+          "FYP required for Honours (A- or better in FYP for Highest Distinction)",
+          "Concentrations: Maths of Information & Communication or Computational Maths; Minor in Finance with Nanyang Business School"
+        ],
+        admission: [
+          "Strong Mathematics essential; competitive with limited international places and no published cut-off",
+          "Your May/June 2027 results are fine for 2028 entry — 4 A-levels confirmed 18 Dec 2026"
+        ],
+        facts: [
+          ["Price basis", "Per year · 2 semesters (~13 teaching wks + exams each; Aug–Dec, Jan–May) · ≈ half per sem"],
+          ["Tuition", "S$18,050 (ASEAN rate) → RM90–108k/yr all-in with MOE grant + 3-yr bond · ~RM149–180k/yr without grant"],
+          ["English", "IELTS 6.5 (Writing 6.5, Speaking 6.5)"],
+          ["Deadline", "~19 Mar (2027 cycle); scholarship same deadline"],
+          ["A-level rule", "4 A-levels in the same sitting · actual results only · no predicted grades"],
+          ["Funding / work", "Freshman scholarships · Professional Attachment or Internship · FYP for Honours"]
+        ],
+        watchouts: [
+          "Bigger classes than the core three", "4 years", "3-year bond if taking the MOE grant",
+          "Your May/June 2027 sitting fits — a May/June 2028 sitting would not"
+        ],
+        links: [
+          ["Programme", "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-mathematical-sciences#:~:text=Bachelor%20of%20Science%20in%20Mathematical%20Sciences"],
+          ["SPMS", "https://www.ntu.edu.sg/spms/about-us/mathematics#:~:text=OUR%20UNDERGRAD%20PROGRAMMES"],
+          ["UK A-level criteria", "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/uk-a-level-certificates-cambridge-pre-u#:~:text=UK%20A%2DLevel%20certificates%20Cambridge%20Pre%2DU"],
+          ["Fees & MOE grants", "https://www.ntu.edu.sg/admissions/undergraduate/fees-and-funding/tuition-fees#:~:text=provides%20tuition%20grants%20that%20cover%20a%20substantial%20portion%20of%20tuition%20fees"],
+          ["Important dates", "https://www.ntu.edu.sg/admissions/undergraduate/admissions/important-dates#:~:text=Singapore%20Cambridge%20GCE%20%27A%27%20Levels"],
+          ["Scholarships", "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities#:~:text=Scholarships%20and%20Awards"]
+        ],
+        discuss: [
+          "NTU grant + 3-year bond vs no-bond route — which would you actually choose?",
+          "Does NTU's Asia brand and value beat Groningen's small-cohort fit?"
+        ]
+      },
+      {
+        id: "waterloo", n: 5, tier: "challenger", tierLabel: "CHALLENGER · #5", section: "Challengers",
+        name: "University of Waterloo", degree: "BMath co-op (conditional challenger)",
+        place: "Waterloo, Ontario, Canada", length: "4–5 years incl. co-op terms",
+        cost: "RM228–236k", costUnit: "/yr sticker",
+        costNote: "Before co-op income · ~RM43–52k living/yr est. · first-year cash ~RM228k (family can front it)",
+        perSem: "≈ RM114–118k per study term",
+        extra: `
+          <div class="payback">
+            <h3>Co-op payback — official 2025 averages</h3>
+            <p class="disclaimer">Official Waterloo 2025 Faculty of Mathematics averages (excl. Actuarial Science); estimated at 35 hrs/wk × 16-week work term.</p>
+            <div class="pay-table">
+              <div class="pay-row"><span>Work terms 1–2 · <b>C$22.76–25.22/h</b></span><span class="net">≈ C$12.7–14.1k/term</span></div>
+              <div class="pay-row"><span>Work terms 3–4 · <b>C$28.36–30.33/h</b></span><span class="net">≈ C$15.9–17.0k/term</span></div>
+              <div class="pay-row"><span>Work terms 5–6 · <b>C$32.72–34.15/h</b></span><span class="net">≈ C$18.3–19.1k/term</span></div>
+              <div class="pay-row"><span><b>6 work terms total</b></span><span class="net">≈ C$97k ≈ RM281k</span></div>
+            </div>
+            <p class="tiny" style="margin:7px 0 0">≈ RM47k average per work term; hourly averages by term: $22.76 / $25.22 / $28.36 / $30.33 / $32.72 / $34.15. Pay varies by employer, major and market.</p>
+          </div>`,
+        verdict: "Plausible — co-op is harder", verdictTone: "mid",
+        verdictLabel: "Admission · A*AA–AAB",
+        verdictNote: "A in A-level Maths + two other A-levels at A; AIF + co-op competitive",
+        why: [
+          "Deepest paid co-op in the list — up to ~2 years paid work experience",
+          "16 majors chosen after year 1",
+          "Majors include: Actuarial Science, Applied Maths, Data Science, Combinatorics & Optimization, Computational Maths, Mathematical Finance, Mathematical Physics, Pure Mathematics, Statistics",
+          "You confirmed your family can front the early cost"
+        ],
+        course: [
+          "Bachelor of Mathematics in one of 16 majors — Pure Mathematics, Combinatorics & Optimization, Mathematical Studies + applied/stats/finance options",
+          "Co-op work terms built into the degree (4–5 years total)",
+          "Bigger classes than the core three — less small-cohort feel"
+        ],
+        admission: [
+          "A-level: A in Mathematics + A in two other academic A-levels (British-system page)",
+          "AIF required; 5 GCSE/IGCSE passes incl. 3 A-levels; co-op is competitive",
+          "A*AA fits the published A-level minimum; at AAB you need the A grades in Maths + two others"
+        ],
+        facts: [
+          ["Price basis", "Per 8-month study year = 2 of 3 terms (each 4 months: Fall Sep–Dec, Winter Jan–Apr) · ≈ half per term · co-op fee C$836 per school term"],
+          ["Tuition", "C$62,000 first-year tuition + incidental (2026 start) + ~C$1,500 books + est. living = ~RM228–236k/yr (verify 2028/29)"],
+          ["English", "IELTS 6.5 overall (W 6.5, S 6.5, R 6.0, L 6.0)"],
+          ["Deadline", "Application 1 Feb · documents 15 Feb (2027 cycle)"],
+          ["A-level rule", "A in A-level Maths + A in two other academic A-levels; AIF required"],
+          ["Award / co-op", "$10,000 Intl Student Entrance Scholarship · official 2025 Math co-op avg C$22.76–34.15/h (≈ RM281k over 6 terms)"]
+        ],
+        watchouts: [
+          "Upfront cost — ~RM230k first-year cash; co-op averages are 2025 data and vary by market and major",
+          "Cold winters; far from Asia", "4–5 years", "Bigger classes"
+        ],
+        links: [
+          ["Programme", "https://uwaterloo.ca/future-students/programs/mathematics#:~:text=Bachelor%20of%20Mathematics%20in%20one%20of%2016%20majors"],
+          ["Faculty of Mathematics", "https://uwaterloo.ca/math#:~:text=A%20powerhouse%20of%20discovery%20and%20innovation"],
+          ["Admission requirements", "https://uwaterloo.ca/future-students/admissions/admission-requirements#:~:text=Understanding%20admission%20requirements"],
+          ["AIF", "https://uwaterloo.ca/future-students/admissions/admission-information-form#:~:text=some%20programs%20require%20an%20Admission%20Information%20Form"],
+          ["Deadlines", "https://uwaterloo.ca/future-students/admissions/deadlines#:~:text=International%20students%20have%20the%20same%20deadlines"],
+          ["Tuition", "https://uwaterloo.ca/future-students/financing/tuition#:~:text=Waterloo%27s%20tuition%20fees%20vary%20by%20program%20and%20by%20what%20type%20of%20student"],
+          ["Intl scholarships", "https://uwaterloo.ca/future-students/financing/international-scholarships#:~:text=%2410%2C000%20International%20Student%20Entrance%20Scholarship"],
+          ["Co-op", "https://uwaterloo.ca/future-students/co-op#:~:text=world%27s%20leading%20co%2Dop%20%28paid%20internship%29%20program"]
+        ],
+        discuss: [
+          "What co-op earnings would make Waterloo worth the upfront cost?",
+          "Is 4–5 years + cold winters a fair trade for paid work experience?"
+        ]
+      },
+      {
+        id: "auckland", n: 6, tier: "challenger", tierLabel: "CHALLENGER · #6", section: "Challengers",
+        name: "University of Auckland", degree: "BSc Mathematics",
+        place: "Auckland, New Zealand", length: "3 years · 360 pts · starts March or July",
+        cost: "RM158–170k", costUnit: "/yr",
+        costNote: "NZ$49,582 Maths tuition (2027) + SSF ~NZ$1,158 + est. NZ$20–25k living",
+        perSem: "≈ RM79–85k per semester",
+        verdict: "Comfortably above", verdictTone: "good",
+        verdictLabel: "Admission · A*AA–AAB",
+        verdictNote: "2027 likely BCC for most BSc majors — insurance option",
+        why: [
+          "NZ alternative to Canterbury", "Flexible first year — choose major after",
+          "March or July start", "Kept as an insurance option"
+        ],
+        course: [
+          "BSc 360 points; flexible first year, choose major; capstone course",
+          "Mathematics & Statistics majors",
+          "Also Data Science, Logic and Computation, Computer Science majors",
+          "Broader science base before specialising"
+        ],
+        admission: [
+          "Limited entry — selection criteria may change year to year",
+          "Comfortably above the likely threshold at A*AA–AAB — insurance option"
+        ],
+        facts: [
+          ["Price basis", "Per year · 2 semesters (Sem 1 Feb–Jun, Sem 2 Jul–Nov; 120 pts/yr) · ≈ half per sem"],
+          ["Tuition", "NZ$49,582 Maths tuition (8 × NZ$6,197.70, 2027) + SSF ~NZ$1,158 + est. NZ$20–25k living"],
+          ["English", "IELTS 6.0 overall, no band below 5.5"],
+          ["Deadline", "Semester One ~8 Dec prior year · Semester Two ~4 Jul"],
+          ["A-level rule", "3 A-level subjects · 2027 likely BCC for most BSc majors"],
+          ["Scholarships", "Over NZ$92 million in scholarships and prizes awarded each year"]
+        ],
+        watchouts: [
+          "Larger classes than Canterbury", "Higher living cost; big-city rents",
+          "Less NZ-specific advantage over Canterbury unless entry/deadlines are easier",
+          "Cost range now narrower (~RM158–170k/yr) — Maths fee is fixed per point"
+        ],
+        links: [
+          ["Programme (BSc)", "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-science-bsc.html#:~:text=create%20a%20solid%20foundation%20for%20your%20study"],
+          ["Mathematics subject", "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mathematics.html"],
+          ["Department", "https://www.auckland.ac.nz/en/science/about-the-faculty/department-of-mathematics.html#:~:text=Department%20of%20Mathematics"],
+          ["Intl entry requirements", "https://www.auckland.ac.nz/en/study/international-students/entry-requirements-international-students.html#:~:text=Entry%20requirements%20for%20international%20students"],
+          ["Fees by faculty", "https://www.auckland.ac.nz/en/study/fees-and-money-matters/tuition-fees/fees-by-faculty.html#:~:text=This%20page%20contains%20the%202027%20course%20fees%20by%20faculty"],
+          ["Scholarships", "https://www.auckland.ac.nz/en/study/scholarships-and-awards.html#:~:text=Each%20year%20we%20award%20scholarships%20and%20prizes%20worth%20over%20%2492%20million"],
+          ["Apply", "https://www.auckland.ac.nz/en/study/applications-and-admissions/apply-now.html#:~:text=Read%20the%20deadlines%20for%20submitting%20your%20undergraduate%20application%20for%20admission"]
+        ],
+        discuss: [
+          "Is Auckland just a backup to Canterbury, or does the flexible first year appeal?",
+          "At A*AA–AAB, is BCC entry too safe to even count as a challenger?"
+        ]
+      },
+      {
+        id: "hku", n: 7, tier: "challenger", tierLabel: "CHALLENGER · #7", section: "Challengers",
+        name: "University of Hong Kong", degree: "BSc (Intensive Major in Mathematics)",
+        place: "Hong Kong", length: "4 years · choose major after 2 years",
+        cost: "RM185–196k", costUnit: "/yr",
+        costNote: "HK$280,000 tuition (2027/28 non-local STEM) + hall HK$17,290–37,940 + living up to HK$50,000",
+        perSem: "≈ RM92.5–98k per semester",
+        verdict: "Plausible — not safe", verdictTone: "mid",
+        verdictLabel: "Admission · A*AA–AAB",
+        verdictNote: "Competitive; scholarship unlikely unless top-end",
+        why: [
+          "Strongest regional brand for starting a career in Asia",
+          "45 scholarships listed for international qualifications",
+          "Finance / tech links; Young Scientists Scheme",
+          "Internship placement + capstone"
+        ],
+        course: [
+          "BSc first two years: broad science; choose from 10 Science Majors or 7 Intensive Majors incl. Mathematics",
+          "Intensive Major in Mathematics = deeper maths sequence",
+          "Second major/minor possible; Years 3–4 specialise"
+        ],
+        admission: [
+          "Official 2025 lowest GCEAL admissions score for BSc: 1A*, 2A (IB 32)",
+          "A*AA–AAB is at/around the competitive line — plausible, not safe"
+        ],
+        facts: [
+          ["Price basis", "Per year · 2 semesters (Sep–Dec, Jan–May; ~16–18 wks each incl. assessment) · ≈ half per sem"],
+          ["Tuition", "HK$280,000 (2027/28 non-local STEM) ≈ RM149.5k · ≈ HK$140k per semester"],
+          ["Hall & living", "Hall HK$17,290–37,940 · living up to HK$50,000"],
+          ["English", "IELTS 6.5 overall, Writing & Speaking ≥6.0 (same attempt) · GCE AS/A-Level English grade C accepted"],
+          ["Deadline", "First-round evaluation ~25 Nov (noon HKT) · closes ~25 Aug (noon)"],
+          ["A-level rule", "Competitive — lowest 2025 GCEAL score for BSc: 1A*, 2A; major chosen after 2 yrs"],
+          ["Scholarships", "45 scholarships listed for international qualifications"]
+        ],
+        watchouts: [
+          "Big lectures", "4 years; major only chosen after 2 years", "Cost near top of budget",
+          "HKU maths page was blocked at check — course details rest on BSc programme page"
+        ],
+        links: [
+          ["Programme (BSc)", "https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-science#:~:text=After%20two%20years%2C%20you%20will%20be%20required%20to%20choose%20your%20Major"],
+          ["School of Mathematics", "https://www.math.hku.hk/#:~:text=Department%20of%20Mathematics%2C%20The%20University%20of%20Hong%20Kong"],
+          ["Intl admissions & dates", "https://admissions.hku.hk/apply/international-qualifications#:~:text=evaluated%20and%20shortlisted%20for%20first%2Dround%20evaluation"],
+          ["Fees", "https://admissions.hku.hk/fees-and-scholarships/fees#:~:text=HK%24%20280%2C000"],
+          ["Scholarships", "https://admissions.hku.hk/fees-and-scholarships/scholarships#:~:text=Please%20select%20your%20student%20type%20and%20qualification%20for%20scholarships%20you%20may%20be%20eligible%20for"]
+        ],
+        discuss: [
+          "Is HKU's brand worth ~RM185–196k/yr and 4 years?",
+          "Would you rather be in Hong Kong for finance/tech than Europe for maths?"
+        ]
+      },
+      {
+        id: "mit", n: 8, tier: "lottery", tierLabel: "LOTTERY · #8", section: "Lottery ticket",
+        name: "MIT", degree: "SB Mathematics (Course 18) or Mathematics with Computer Science (18C)",
+        place: "Cambridge, Massachusetts, USA", length: "4 years",
+        cost: "US$92,760", costUnit: "full price 2026–27",
+        costNote: "≈ RM388k per 9-month year — but need-blind and meets 100% of demonstrated need for all admitted students incl. internationals",
+        perSem: "≈ US$46,380 ≈ RM194k per semester",
+        extra: `
+          <div class="note-box">
+            <strong>Aid:</strong> families under US$200k income (typical assets) attend tuition-free; under US$100k pay $0 parent contribution. Median aided student paid <strong>US$11,432</strong> (2025–26).
+          </div>`,
+        verdict: "Ultra-reach — lottery only", verdictTone: "reach",
+        verdictLabel: "Admission",
+        verdictNote: "SAT/ACT + essays + interview; don't plan around it",
+        why: [
+          "Deepest pure range: analysis, algebra, geometry, topology, number theory, logic",
+          "Applied range: combinatorics, computational biology, fluid dynamics, theoretical CS, mathematics of data",
+          "18C combines mathematics with computer science",
+          "Nearly half of maths seniors double-major (CS, physics, economics); UROP / SPUR / DRP research"
+        ],
+        course: [
+          "Course 18 (Mathematics) vs Course 18C (Mathematics with Computer Science)",
+          "Pure + applied + CS; double majors common",
+          "Research via UROP/SPUR/DRP; careers in investment banking, consulting, software engineering, grad school"
+        ],
+        admission: [
+          "Secondary School Report + transcript; two teacher recommendations; essays/activities",
+          "Interview where available; English proficiency strongly recommended for certain non-native speakers"
+        ],
+        facts: [
+          ["Price basis", "Per 9-month academic year · 2 semesters (Sep–Dec, Feb–May; ~13 class wks each) · ≈ half per sem · tuition US$66,720/yr = US$33,360/term"],
+          ["Full price", "US$92,760 (2026–27) ≈ RM388k · ≈ US$46,380 per semester"],
+          ["Aid", "Income <US$200k → tuition-free · <US$100k → $0 parent · median aided paid US$11,432"],
+          ["Deadline", "EA 1 Nov · RA 4 Jan · aid 30 Nov (EA) / 15 Feb (RA)"],
+          ["Tests", "SAT or ACT required · English proficiency strongly recommended for some"],
+          ["Aid model", "Need-blind & full-need for all admitted students incl. internationals"]
+        ],
+        watchouts: [
+          "Lottery at any grades — don't plan around it",
+          "Full price without aid is far above budget",
+          "US visa and travel", "Apply for aid to make it affordable"
+        ],
+        links: [
+          ["Maths undergrad", "https://math.mit.edu/academics/undergrad/#:~:text=The%20Department%20of%20Mathematics%20offers%20a%20Bachelor%20of%20Science%20degree"],
+          ["Course 18", "https://math.mit.edu/academics/undergrad/major/course18"],
+          ["Course 18C", "https://math.mit.edu/academics/undergrad/major/course18c.html"],
+          ["First-year admissions", "https://mitadmissions.org/apply/firstyear/#:~:text=apply%20during%20or%20after%20their%20final%20year%20of%20secondary%20education"],
+          ["Deadlines & requirements", "https://mitadmissions.org/apply/firstyear/deadlines-requirements/#:~:text=Early%20Action%20%28EA%29%20applications%20are%20due%20November%201"],
+          ["Tests & scores", "https://mitadmissions.org/apply/firstyear/tests-scores/#:~:text=We%20require%20the%20SAT%20or%20the%20ACT"],
+          ["Cost & affordability", "https://mitadmissions.org/afford/cost-aid-basics/access-affordability/#:~:text=attend%20MIT%20tuition%2Dfree"]
+        ],
+        discuss: [
+          "Are you willing to write the extra essays + SAT/ACT for a lottery ticket?",
+          "If admitted with full aid, would MIT beat every other option?"
+        ]
+      }
+    ];
+
+    const ADMISSION = [
+      {
+        tone: "good", icon: "✓", title: "Likely realistic",
+        items: [
+          ["Groningen", "Requirements-based: vwo-equivalent + sufficient Maths; no published grade cut-off. English: exempt with 3 British A-levels A*–C; else IELTS 6.0 overall (min 6.0 each band, 2027/28)."],
+          ["Canterbury", "UE equivalent via CIE rank score ≥120 + min D in ≥3 A-levels; open entry with UE (some courses limited-entry); IELTS 6.0 (min 5.5 each band)."],
+          ["TU/e", "Requirements-based via vwo-equivalent + Mathematics only (Physics NOT required); IELTS 6.5 (min 6.0 per section) or British-curriculum exemption; deadline 1 May."],
+          ["Auckland", "3 A-levels; 2027 likely BCC for most BSc majors; IELTS 6.0 (no band below 5.5). Comfortably above threshold — insurance option."],
+          ["Purdue", "A-levels accepted; SAT/ACT/CLT expected; IELTS 6.5 / TOEFL 4.5 (new scale); EA 1 Nov / RD 15 Jan. Admission-realistic, but official COA ~RM220k — stretch budget."]
+        ]
+      },
+      {
+        tone: "mid", icon: "≈", title: "Plausible — not safe",
+        items: [
+          ["Waterloo", "British-system A-level page: A in Maths + A in two other academic A-levels; AIF required; co-op competitive."],
+          ["HKU", "Competitive — lowest 2025 GCEAL score for BSc: 1A*, 2A; first round 25 Nov. Plausible, not safe."],
+          ["NTU", "4 A-levels in the same sitting; actual results only; IGP (Singapore A-level) BCC/B–AAA/A; limited international places; no published UK A-level cut-off."],
+          ["NUS", "≥3 A-levels (4 preferred), one sitting or two within 12 months; English not required for A-level holders; competitive; 16 Dec – 17 Feb deadline."],
+          ["HKUST", "GCEAL/IAL with Mathematics required; IELTS 6.0; priority round ~25 Nov; exact grades not published."],
+          ["Toronto", "5 IGCSE/GCSE + 3 A-levels incl. Calculus/Maths at AS/A level; IELTS 6.5 (no band <6.0); OUAC 15 Jan (early 7 Nov)."],
+          ["Northeastern", "A-levels accepted; test-optional; holistic review; English test required (no minimum; mid-50% IELTS 7.5–8.0, TOEFL new scale 5.0–5.5); ED/EA 1 Nov, RD 1 Jan."]
+        ]
+      },
+      {
+        tone: "reach", icon: "★", title: "Lottery / ultra-reach notes",
+        items: [
+          ["MIT (lottery, applied separately)", "SAT/ACT required; EA 1 Nov / RA 4 Jan; need-blind full-need."],
+          ["Princeton (note only)", "SAT/ACT required for fall 2028 entry; SCEA 1 Nov / RD 1 Jan; need-blind full-need."]
+        ]
+      }
+    ];
+
+    const COURSES = [
+      { id: "groningen", name: "Groningen", tier: "core", pure: ["Strong", "Analysis, Algebra, Geometry/Topology, Functional Analysis, Group Theory"], applied: ["Strong", "Differential Equations, Numerical Maths, Probability, Modelling, Scientific Programming"], note: "Shared year 1 with Applied Maths; choose after; physics flavour; Maths + Physics double degree possible." },
+      { id: "canterbury", name: "Canterbury", tier: "core", pure: ["Good", "Analysis, Discrete Maths & Cryptography, Linear Algebra"], applied: ["Good", "ODE, Multivariable Calculus, Statistics, Numerical papers"], note: "100-level MATH103 + one more; 200-level choose 3; 300-level 4 MATH papers; research projects; add Stats/CS/Finance papers." },
+      { id: "tue", name: "TU/e", tier: "core", pure: ["None", "Applied-only — no pure track"], applied: ["Very strong", "Modelling, optimisation, statistics, scientific computing"], note: "Core + electives + ITec; CBL group projects; 1680 hrs/yr." },
+      { id: "ntu", name: "NTU", tier: "challenger", pure: ["Track", "Pure Mathematics track + core"], applied: ["3 tracks", "Applied Mathematics, Statistics, Business Analytics; computational / maths of information concentrations"], note: "4 tracks; PA or Professional Internship; FYP; Minor in Finance; double majors with CS/Econ/Physics at university level." },
+      { id: "waterloo", name: "Waterloo", tier: "challenger", pure: ["Majors", "Pure Mathematics, Combinatorics & Optimization, Mathematical Studies"], applied: ["Majors", "Applied Maths (scientific computing/ML), Data Science, Statistics, Actuarial, Mathematical Finance, Mathematical Physics"], note: "16 majors after year 1; paid co-op." },
+      { id: "auckland", name: "Auckland", tier: "challenger", pure: ["Streams", "Mathematics major streams"], applied: ["Majors", "Statistics, Data Science, Logic & Computation, CS as majors/minors"], note: "360 pts; flexible first year; capstone." },
+      { id: "hku", name: "HKU", tier: "challenger", pure: ["Strong", "Strong within Intensive Major"], applied: ["Included", "Applied and stats included; flexible breadth"], note: "Major chosen after 2 yrs; first 2 yrs broad science." },
+      { id: "nus", name: "NUS", tier: "challenger", pure: ["Strong", "Pure mathematics specialisation"], applied: ["Strong", "Applied mathematics, statistics, data science minors"], note: "4 yrs; specialisations; UROPS research; larger cohorts." },
+      { id: "toronto", name: "Toronto", tier: "challenger", pure: ["Strong", "Analysis, Algebra, Number Theory"], applied: ["Strong", "Applied mathematics, statistics, computer science"], note: "4 yrs; specialist/major streams; research; no default co-op." },
+      { id: "hkust", name: "HKUST", tier: "challenger", pure: ["Strong", "Pure / Advanced Pure tracks"], applied: ["7 tracks", "Applied, CS, Financial & Actuarial, Statistics, General; Extended Major in AI"], note: "4 yrs; broad science Y1 then declare Mathematics." },
+      { id: "purdue", name: "Purdue", tier: "challenger", pure: ["Good", "Core pure mathematics"], applied: ["Strong", "Applied maths, statistics, computational; engineering/tech links"], note: "4 yrs; BS Mathematics; optional co-op; large public." },
+      { id: "northeastern", name: "Northeastern", tier: "challenger", pure: ["Good", "Core pure mathematics"], applied: ["Strong", "Data/computing applications; co-op"], note: "4–5 yrs; BS Mathematics; optional co-op in Boston." }
+    ];
+
+    const COSTS = [
+      { name: "NTU", note: "ASEAN rate + MOE grant + 3-yr bond", tier: "challenger", lo: 90, hi: 108, val: "RM90–108k" },
+      { name: "NUS", note: "ASEAN rate + MOE grant + 3-yr bond", tier: "challenger", lo: 90, hi: 110, val: "RM90–110k" },
+      { name: "Groningen", note: "tuition + est. living", tier: "core", lo: 143, hi: 152, val: "RM143–152k" },
+      { name: "Canterbury", note: "2028 tuition + est. living", tier: "core", lo: 149, hi: 158, val: "RM149–158k" },
+      { name: "TU/e", note: "tuition + est. living", tier: "core", lo: 155, hi: 164, val: "RM155–164k" },
+      { name: "Auckland", note: "2027 Maths fee + est. living", tier: "core", lo: 158, hi: 170, val: "RM158–170k" },
+      { name: "HKU", note: "tuition + hall + living", tier: "challenger", lo: 185, hi: 196, val: "RM185–196k" },
+      { name: "HKUST", note: "tuition + hall + living", tier: "challenger", lo: 185, hi: 201, val: "RM185–201k" },
+      { name: "Purdue", note: "official 2026–27 COA · above normal cap", tier: "challenger", lo: 220, hi: 220, val: "~RM220k", over: true },
+      { name: "Waterloo", note: "sticker before co-op income", tier: "challenger", lo: 228, hi: 236, val: "RM228–236k", over: true },
+      { name: "Toronto", note: "2026–27 tuition + est. living", tier: "challenger", lo: 253, hi: 264, val: "RM253–264k", over: true },
+      { name: "Northeastern", note: "sticker 2026–27 · US$98.3k COA", tier: "challenger", lo: 411, hi: 412, val: "≈ RM411k", over: true, offChart: true }
+    ];
+
+    const CHECKS = [
+      ["NTU", "No published UK A-level cut-off. Official Indicative Grade Profile for Mathematical Sciences (Singapore A-level 3H2/1H1): 10th percentile BCC/B → 90th percentile AAA/A; 135 places taken in AY2025–26. Aim A*AA–AAA — 4 A-levels in the same sitting, actual results only. Malaysian fee = ASEAN rate: S$18,050 with MOE grant (3-yr bond) → ~RM58k tuition."],
+      ["Canterbury", "A-levels: CIE route needs rank score ≥120 pts and min grade D in each of at least 3 A-levels (A* 140, A 120, B 100, C 80, D 60; best 6 units) — A*AA = 380 pts, comfortably above the minimum. The BSc is open entry with UE equivalent; some courses have limited entry. English: IELTS 6.0 average, min 5.5 each band. Deadlines: 1 Dec 2027 for Semester 1 (Feb 2028); 1 May 2028 for Semester 2 (Jul 2028). 2028 tuition NZ$47,230 + SSF ~NZ$1,285."],
+      ["TU/e", "Applied Mathematics requires Mathematics only — Physics is NOT required. English: IELTS 6.5 overall, min 6.0 per section, OR exempt if you completed the full British curriculum (GCSE + A-levels) at an international/British school outside the UK. Non-EU deadline: 1 May, 23:59 CET via Studielink; opens 1 Oct; €100 application fee."],
+      ["Groningen", "3 British A-levels (+ secondary diploma) accepted as VWO-equivalent; sufficient Mathematics required; no published grade cut-off — Admissions Board decides. For 2027/28 Mathematics is Admissions Level 1: English is exempt with 3 British A-levels A*–C; otherwise IELTS 6.0 overall (min 6.0 each band) or TOEFL 80. Housing: SSH registration opens ~9 April, booking ~29 April (2026 dates — recheck)."],
+      ["Waterloo", "British-system A-level requirements are published: A in A-level Mathematics + A in two other academic A-levels + English at GCSE/AS/A Level; AIF required; 5 GCSE/IGCSE passes incl. 3 A-levels. Co-op averages (2025, Math excl. Actuarial): C$22.76 / 25.22 / 28.36 / 30.33 / 32.72 / 34.15 per hour. At 35 hrs/wk × 16 weeks ≈ C$12.7k–19.1k per work term; 6 terms ≈ C$97k ≈ RM281k. First-year sticker: C$62k tuition + incidental (2026 start) + ~C$1.5k books + est. C$15–18k living ≈ RM228–236k; co-op fee C$836 per school term."],
+      ["HKU", "Official Science Faculty FAQ: lowest GCEAL admissions score for 6901 BSc in 2025 was 1A*, 2A (IB 32) — 2026 lowest reported for Mathematics was also 1A*, 2A. So A*AA–AAB is at/around the competitive line: plausible, not safe. English: IELTS 6.5 overall with Writing & Speaking ≥6.0 in the same attempt, OR GCE AS/A-Level English grade C. Major (incl. Intensive Mathematics) chosen after 2 years."],
+      ["Scholarships & aid", "Confirmed deadlines: HKU first-round evaluation 25 Nov (noon HKT) — all admission applicants are considered for entrance scholarships; NTU scholarship deadline is the same as admission (~19 Mar 2027); MIT financial aid forms 30 Nov (EA) / 15 Feb (RA)."]
+    ];
+
+    const NEXT = [
+      ["🇳🇱", "Groningen & TU/e → Studielink", "Non-EU deadline 1 May; TU/e opens 1 Oct; confirm subject fit."],
+      ["🇳🇿", "Canterbury & Auckland → direct portals", "Canterbury: 1 Dec (Sem 1) / 1 May (Sem 2); Auckland: ~8 Dec / ~4 Jul."],
+      ["🇸🇬", "NTU & NUS → direct portals", "NTU ~19 Mar (actual results); NUS 16 Dec – 17 Feb (late window to 19 Mar)."],
+      ["🇨🇦", "Waterloo & Toronto → OUAC", "Waterloo: 1 Feb + docs 15 Feb + AIF; Toronto: 15 Jan OUAC (recommended 7 Nov; docs 1 Feb)."],
+      ["🇭🇰", "HKU & HKUST → direct portals", "Both priority ~25 Nov; HKU closes ~25 Aug; HKUST closes 30 Jun."],
+      ["🇺🇸", "Purdue & Northeastern → Common App", "Purdue EA 1 Nov / RD 15 Jan (SAT/ACT/CLT expected; COA ~RM220k); Northeastern EA/ED I 1 Nov / RD 1 Jan (test-optional)."],
+      ["🇺🇸", "MIT lottery → MIT portal (separate)", "EA 1 Nov / RA 4 Jan; aid 30 Nov / 15 Feb; SAT/ACT required. Princeton note: SAT/ACT from fall 2028, 1 Nov / 1 Jan."]
+    ];
+
+    /* ============================================================
+       SLIDE BUILDERS
+       ============================================================ */
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const ul = arr => `<ul>${arr.map(x => `<li>${x}</li>`).join("")}</ul>`;
+    const liEsc = arr => `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    const discussHTML = prompts => prompts && prompts.length ? `
+      <div class="discuss">
+        <div class="discuss-card">
+          <p class="eyebrow">Let’s talk it through</p>
+          <h2>Discussion prompts</h2>
+          <ul>${prompts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+        </div>
+      </div>` : "";
+
+    const SLIDES = [];
+    const addSlide = (id, section, tierClass, title, subtitle, meta, html, prompts) => {
+      // Custom slides get their discussion card right under the title so it's visible in Discuss mode.
+      if (prompts && prompts.length && !html.includes("discuss-card") && html.includes("</h1>")) {
+        html = html.replace("</h1>", "</h1>" + discussHTML(prompts));
+      }
+      SLIDES.push({ id, section, tierClass, title, subtitle, meta, html, prompts });
+    };
+
+    // 1. Cover
+    addSlide("cover", "Start", "cover", "Final Shortlist", "BSc Mathematics · 2028 entry", "18 Dec 2026",
+      `<div class="slide-inner cover">
+        <p class="cover-kicker">BSc Mathematics · 2028 entry</p>
+        <h1>Final<br>Shortlist</h1>
+        <div class="cover-rule"></div>
+        <p class="cover-sub">Final 12 across six countries — 1–2 per country — plus MIT as a separate lottery ticket.</p>
+        <div class="cover-meta">
+          <span class="pill-tag">✓ 4 A-levels confirmed</span>
+          <span class="pill-tag">A*AA–AAB predicted</span>
+          <span class="pill-tag">Final 12 · 6 countries</span>
+          <span class="pill-tag">English-taught</span>
+        </div>
+        <p class="cover-hint"><span class="swipe-ico" aria-hidden="true">⇆</span> Swipe or tap → to begin. Try <b>Discuss</b> at the top to see talking points.</p>
+        <div class="note-box" style="margin-top:18px"><strong>Sources:</strong> official university pages checked 16–18 Dec 2026. Costs in MYR at 16 Dec 2026 FX.</div>
+      </div>`, [
+        "Before we start — what matters most: course fit, cost, or where you start your career?",
+        "Is there anything that could change the shortlist before results day?"
+      ]);
+
+    // 2. Profile
+    addSlide("profile", "Start", "profile", "What you’re optimising for", "Your profile & constraints", "Profile",
+      `<div class="slide-inner">
+        <p class="eyebrow">Your profile</p>
+        <h1>What you’re optimising for</h1>
+        <p class="lede">Malaysian · A-levels May/June 2027 (results Aug 2027) · 2028 entry.</p>
+        <div class="fact-grid">
+          <div class="fact"><span class="f-ico">🎓</span><strong>4 A-levels</strong><span>All four in one sitting · confirmed 18 Dec 2026</span></div>
+          <div class="fact"><span class="f-ico">📈</span><strong>A*AA–AAB</strong><span>Predicted, incl. Maths · strong Maths essential</span></div>
+          <div class="fact"><span class="f-ico">💰</span><strong>≤ RM200k / yr</strong><span>Working cap · stretch ~RM230k only if clearly better (Waterloo; Purdue now ~RM220k)</span></div>
+          <div class="fact"><span class="f-ico">🌏</span><strong>Start in Asia</strong><span>Career goal: data / AI / tech</span></div>
+          <div class="fact"><span class="f-ico">∑</span><strong>Pure + applied</strong><span>Keep both open · small-cohort teaching preferred</span></div>
+          <div class="fact"><span class="f-ico">🗣️</span><strong>English-taught only</strong><span>Singapore bond = fallback only · co-op only if it pays back well</span></div>
+        </div>
+      </div>`, [
+        "If you had to rank these constraints, what are your top three?",
+        "How firm is the RM200k/yr cap — would you stretch it for the right course?"
+      ]);
+
+    // 3. Overview — final 12, 1–2 per country
+    const FINAL_GROUPS = [
+      { country: "Netherlands", tier: "core", unis: [
+        { n: 1, name: "University of Groningen", degree: "BSc Mathematics", place: "Netherlands", cost: "RM143–152k", jump: 3 },
+        { n: 2, name: "TU Eindhoven", degree: "BSc Applied Mathematics", place: "Eindhoven", cost: "RM155–164k", jump: 5 }
+      ]},
+      { country: "New Zealand", tier: "core", unis: [
+        { n: 3, name: "University of Canterbury", degree: "BSc Mathematics (single major)", place: "Christchurch", cost: "RM149–158k", jump: 4 },
+        { n: 4, name: "University of Auckland", degree: "BSc Mathematics", place: "Auckland", cost: "RM158–170k", jump: 8 }
+      ]},
+      { country: "Singapore", tier: "challenger", unis: [
+        { n: 5, name: "Nanyang Technological University", degree: "BSc Mathematical Sciences", place: "Singapore", cost: "RM90–108k", jump: 6 },
+        { n: 6, name: "National University of Singapore", degree: "BSc Mathematics", place: "Singapore", cost: "RM90–110k", jump: 14 }
+      ]},
+      { country: "Canada", tier: "challenger", unis: [
+        { n: 7, name: "University of Waterloo", degree: "BMath co-op", place: "Waterloo", cost: "RM228–236k", jump: 7 },
+        { n: 8, name: "University of Toronto", degree: "BSc Mathematics", place: "Toronto", cost: "RM253–264k", jump: 14 }
+      ]},
+      { country: "Hong Kong", tier: "challenger", unis: [
+        { n: 9, name: "University of Hong Kong", degree: "BSc (Intensive Major in Mathematics)", place: "Hong Kong", cost: "RM185–196k", jump: 9 },
+        { n: 10, name: "HKUST", degree: "BSc Mathematics (7 tracks)", place: "Hong Kong", cost: "RM185–201k", jump: 14 }
+      ]},
+      { country: "USA", tier: "challenger", unis: [
+        { n: 11, name: "Purdue University", degree: "BS Mathematics", place: "West Lafayette", cost: "~RM220k", jump: 14 },
+        { n: 12, name: "Northeastern University", degree: "BS Mathematics (co-op)", place: "Boston", cost: "~RM411k", jump: 14 }
+      ]}
+    ];
+    const finalGroup = g => `
+      <div class="group">
+        <div class="group-head"><span class="tier ${g.tier}">${g.country.toUpperCase()}</span><span class="g-count">${g.unis.length} options · 1–2 per country</span></div>
+        <div class="uni-list">
+          ${g.unis.map(u => `<a class="uni-row ${g.tier}" href="#s${u.jump + 1}" data-jump="${u.jump}">
+            <span class="num">${u.n}</span>
+            <span class="u-main"><span class="u-name">${esc(u.name)}</span><span class="u-sub">${esc(u.degree)} · ${esc(u.place)}</span></span>
+            <span class="u-cost">${esc(u.cost)}<small>all-in / yr</small></span>
+          </a>`).join("")}
+        </div>
+      </div>`;
+    addSlide("overview", "Start", "overview", "Final 12 at a glance", "1–2 per country · 6 countries + MIT lottery", "Final 12",
+      `<div class="slide-inner">
+        <p class="eyebrow">The final shortlist · 1–2 per country</p>
+        <h1>Final 12 at a glance</h1>
+        <p class="lede">12 finalists across 6 countries — max two per country. MIT stays a separate lottery ticket. Tap a row to jump to its slide or the comparison.</p>
+        ${FINAL_GROUPS.map(finalGroup).join("")}
+        <div class="group">
+          <div class="group-head"><span class="tier lottery">LOTTERY TICKET · SEPARATE</span><span class="g-count">applied on its own</span></div>
+          <a class="uni-row lottery" href="#s11" data-jump="10">
+            <span class="num">★</span>
+            <span class="u-main"><span class="u-name">MIT</span><span class="u-sub">SB Mathematics (Course 18 / 18C) · USA</span></span>
+            <span class="u-cost">US$92,760<small>full price · need-blind aid</small></span>
+          </a>
+        </div>
+        <p class="tiny">NUS, Toronto, HKUST, Purdue and Northeastern are covered on the two comparison slides (years + living cost; admission criteria).</p>
+      </div>`, [
+        "Twelve across six countries — does this feel like the right size?",
+        "Which of the five new entries could realistically beat your top three?"
+      ]);
+
+    // 4–11. University slides
+    UNIS.forEach(u => {
+      const statTone = u.verdictTone === "good" ? "verdict-good" : u.verdictTone === "mid" ? "verdict-mid" : "verdict-reach";
+      const costExtra = /with grant/i.test(u.costUnit || "") ? " · with grant" : /sticker/i.test(u.costUnit || "") ? " · sticker" : "";
+      const html = `
+        <div class="slide-inner">
+          <div class="slide-topline">
+            <span class="tier ${u.tier}">${u.tierLabel}</span>
+            <span class="meta-chip">${esc(u.place)} · ${esc(u.length)}</span>
+          </div>
+          <h1>${esc(u.name)}</h1>
+          <p class="degree">${esc(u.degree)}</p>
+          <div class="stat-grid">
+            <div class="stat"><span class="lbl">All-in / year${costExtra}</span><strong>${esc(u.cost)}</strong><span class="sub"><b>${esc(u.perSem)}</b> · ${esc(u.costNote)}</span></div>
+            <div class="stat ${statTone}"><span class="lbl">${esc(u.verdictLabel)}</span><strong>${esc(u.verdict)}</strong><span class="sub">${esc(u.verdictNote)}</span></div>
+          </div>
+          ${u.extra || ""}
+          ${discussHTML(u.discuss)}
+          ${u.facts ? `<section class="sec facts-sec"><h2><span class="ico" aria-hidden="true">▦</span>Hard facts <span class="tiny">official · checked 18 Dec 2026</span></h2><dl class="facts-grid">${u.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>` : ""}
+          <section class="sec"><h2><span class="ico" aria-hidden="true">✦</span>Why it’s here</h2>${ul(u.why)}</section>
+          <section class="sec"><h2><span class="ico" aria-hidden="true">∑</span>What you’d study</h2>${ul(u.course)}</section>
+          <section class="sec"><h2><span class="ico" aria-hidden="true">✓</span>Getting in at A*AA–AAB</h2>${ul(u.admission)}</section>
+          <section class="sec watch"><h2><span class="ico" aria-hidden="true">!</span>Watch-outs</h2>${ul(u.watchouts)}</section>
+          <section class="sec"><h2><span class="ico" aria-hidden="true">↗</span>Official pages <span class="tiny" style="font-weight:500;letter-spacing:0;text-transform:none;margin-left:auto">opens at the proof</span></h2>
+            <div class="chips">${u.links.map(([label, url]) => `<a class="chip-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span class="arr" aria-hidden="true">↗</span></a>`).join("")}</div>
+          </section>
+        </div>`;
+      addSlide(u.id, u.section, u.tier, u.name, `${u.degree} · ${u.place.split(",")[0]}`, u.cost, html, u.discuss);
+    });
+
+    // 13. Admission difficulty
+    addSlide("admission", "Deep dives", "admission", "Admission difficulty", "At A*AA–AAB, incl. Maths", "Deep dive 1",
+      `<div class="slide-inner">
+        <p class="eyebrow">Deep dive 1</p>
+        <h1>Admission difficulty</h1>
+        <p class="lede">Your predicted band: <strong>A*AA–AAB</strong>, including Maths.</p>
+        ${ADMISSION.map(g => `
+          <section class="admit-group ${g.tone}">
+            <h2><span aria-hidden="true">${g.icon}</span>${esc(g.title)}</h2>
+            ${g.items.map(([name, text]) => `<div class="admit-item"><b>${esc(name)}</b> — <span class="u-note">${esc(text)}</span></div>`).join("")}
+          </section>`).join("")}
+        <div class="note-box"><strong>Missing:</strong> exact A-level grade statistics / offer profiles for most universities; no admit-rate figures verified. A*AA–AAB is competitive for NTU, HKU and Waterloo — but not guaranteed. Your AS / predicted confirmation matters later.</div>
+      </div>`, [
+        "Which of these feels like your real safety — Groningen, Canterbury, TU/e or Auckland?",
+        "What is the plan if results land at AAB instead of A*AA?"
+      ]);
+
+    // 13. Course content
+    addSlide("courses", "Deep dives", "courses", "Course content", "Pure vs applied vs statistics", "Deep dive 2",
+      `<div class="slide-inner">
+        <p class="eyebrow">Deep dive 2</p>
+        <h1>Course content at a glance</h1>
+        <p class="lede">How much pure maths stays open — and where applied, stats and computing fit.</p>
+        ${COURSES.map(c => `
+          <div class="course-row ${c.tier}">
+            <div class="c-head"><span class="c-tier" aria-hidden="true"></span><span class="c-name">${esc(c.name)}</span></div>
+            <div class="tag-row">
+              <span class="tag ${c.pure[0] === "None" ? "none" : c.pure[0] === "Deepest" ? "deep" : "pure"}"><b>Pure</b> ${esc(c.pure[0])}: ${esc(c.pure[1])}</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag applied"><b>Applied / stats</b> ${esc(c.applied[0])}: ${esc(c.applied[1])}</span>
+            </div>
+            <p class="c-note" style="margin:0">${esc(c.note)}</p>
+          </div>`).join("")}
+      </div>`, [
+        "If you had to drop pure maths entirely, would TU/e become your #1?",
+        "Which programme gives the best pure + applied + stats balance for you?"
+      ]);
+
+    // 14. Costs
+    const maxCost = 250; // chart axis; MIT shown separately as off-chart
+    addSlide("costs", "Deep dives", "costs", "Costs at a glance", "All-in per year in MYR", "Deep dive 3",
+      `<div class="slide-inner">
+        <p class="eyebrow">Deep dive 3</p>
+        <h1>Costs at a glance</h1>
+        <p class="lede">All-in <strong>per academic year</strong>: tuition + estimated living, in MYR at 16 Dec 2026 FX. <strong>Per semester ≈ half</strong> — everyone runs 2 semesters per year except Waterloo (2 of 3 four-month terms) and MIT (2 semesters in a 9-month year).</p>
+        <div class="chart-legend">
+          <span class="lg"><span class="sw core"></span>Core</span>
+          <span class="lg"><span class="sw challenger"></span>Challenger</span>
+          <span class="lg"><span class="sw lottery"></span>Lottery</span>
+          <span class="lg"><span class="sw mark"></span>RM200k budget</span>
+        </div>
+        <div class="cost-chart">
+          ${COSTS.filter(c => !c.offChart).map(c => {
+            const lo = Math.min(100, c.lo / maxCost * 100);
+            const hi = Math.min(100, Math.max(lo, c.hi / maxCost * 100));
+            const cls = c.over ? "over" : "";
+            return `<div class="cost-row ${c.tier} ${cls}">
+              <div class="cost-top">
+                <span class="cost-name">${esc(c.name)}<small>${esc(c.note)}</small></span>
+                <span class="cost-val">${esc(c.val)}</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="--lo:${lo.toFixed(1)};--hi:${hi.toFixed(1)}"></div><div class="budget-mark" title="RM200k budget"></div></div>
+            </div>`;
+          }).join("")}
+        </div>
+        <div class="note-box"><strong>Off the chart:</strong> <strong>Northeastern</strong> ≈ RM411k/yr sticker (US$98.3k COA) — needs merit/co-op. <strong>MIT</strong> (lottery) ≈ RM388k/yr full price, but need-blind & full-need: under US$200k income → tuition-free; median aided student paid US$11,432. <strong>Princeton</strong> (note) ≈ RM413k/yr (2027–28), need-blind full-need. <strong>Waterloo:</strong> sticker RM228–236k before co-op income; official 2025 Math co-op avg ≈ RM281k over 6 work terms. <strong>Purdue:</strong> official COA ≈ RM220k (2026–27) — above the normal RM200k cap, inside the ~RM230k stretch.</div>
+        <p class="tiny">NUS, Auckland and Toronto totals include estimates; Purdue is the official 2026–27 COA. FX 16 Dec 2026; checked 18 Dec 2026.</p>
+      </div>`, [
+        "Which options sit inside the RM200k/yr cap — and which only work with a grant or co-op?",
+        "Waterloo's sticker is above budget: what co-op payback would make it worth it?"
+      ]);
+
+    // 15. Compare — years & living cost + admission criteria (final 12)
+    const COMPARE = [
+      { country: "Netherlands", tier: "core", unis: [
+        { name: "Groningen", degree: "BSc Mathematics", years: "3 yrs",
+          living: "€12–14k/yr · ≈ RM54–63k", perSem: "≈ RM27–31.5k", basis: "Estimate", bc: "est",
+          aLevel: "3 British A-levels incl. Maths; no published grade cut-off",
+          english: "Exempt with 3 A-levels A*–C; else IELTS 6.0 overall (min 6.0 each, 2027/28)", deadline: "1 May (non-EU); early-bird by 28 Feb", tests: "Admissions Board decides; no SAT/ACT" },
+        { name: "TU Eindhoven", degree: "BSc Applied Mathematics", years: "3 yrs",
+          living: "€12–14k/yr · ≈ RM54–63k", perSem: "≈ RM27–31.5k", basis: "Estimate", bc: "est",
+          aLevel: "VWO-equivalent + Mathematics — Physics NOT required",
+          english: "IELTS 6.5 overall (min 6.0 per section); British-curriculum exemption", deadline: "1 May (Studielink; opens 1 Oct)", tests: "Non-selective; no SAT/ACT; €100 fee" }
+      ]},
+      { country: "New Zealand", tier: "core", unis: [
+        { name: "Canterbury", degree: "BSc Mathematics (single major)", years: "3 yrs",
+          living: "NZ$18–22k/yr · ≈ RM40–49k", perSem: "≈ RM20–24.5k", basis: "Estimate", bc: "est",
+          aLevel: "UE equivalent: rank score ≥120 + min D in ≥3 A-levels (A*AA = 380)",
+          english: "IELTS 6.0 average (min 5.5 each band)", deadline: "1 Dec (Sem 1 Feb) · 1 May (Sem 2 Jul)", tests: "Open entry with UE; some courses limited-entry; no SAT/ACT" },
+        { name: "Auckland", degree: "BSc Mathematics", years: "3 yrs",
+          living: "NZ$20–25k/yr · ≈ RM45–56k", perSem: "≈ RM22–28k", basis: "Estimate", bc: "est",
+          aLevel: "3 A-level subjects · 2027 likely BCC for most BSc majors",
+          english: "IELTS 6.0 overall; no band below 5.5", deadline: "~8 Dec (Sem 1) · ~4 Jul (Sem 2)", tests: "Limited entry; no SAT/ACT" }
+      ]},
+      { country: "Singapore", tier: "challenger", unis: [
+        { name: "NTU", degree: "BSc Mathematical Sciences", years: "4 yrs",
+          living: "S$10–15.5k/yr · ≈ RM32–50k", perSem: "≈ RM16–25k", basis: "Estimate", bc: "est",
+          aLevel: "4 A-levels in the same sitting · actual results only",
+          english: "IELTS 6.5 (Writing 6.5, Speaking 6.5)", deadline: "~19 Mar (2027 cycle); scholarship same date", tests: "Strong Maths essential; no interview" },
+        { name: "NUS", degree: "BSc Mathematics", years: "4 yrs",
+          living: "S$10–16.29k/yr · ≈ RM32–52k", perSem: "≈ RM16–26k", basis: "Official / est", bc: "off",
+          aLevel: "≥3 A-levels (4 preferred); one sitting, or two within 12 months",
+          english: "Not required for A-level holders (NUS official page)", deadline: "16 Dec – 17 Feb (late window 18 Feb – 19 Mar)", tests: "Programme prerequisites; competitive; no interview" }
+      ]},
+      { country: "Canada", tier: "challenger", unis: [
+        { name: "Waterloo", degree: "BMath co-op", years: "4–5 yrs",
+          living: "C$15–18k/yr · ≈ RM43–52k", perSem: "≈ RM21.5–26k per study term", basis: "Estimate", bc: "est",
+          aLevel: "A in A-level Maths + A in two other academic A-levels; AIF required",
+          english: "IELTS 6.5 overall (W 6.5, S 6.5, R 6.0, L 6.0)", deadline: "1 Feb application · 15 Feb documents", tests: "AIF required; 5 GCSE/IGCSE + 3 A-levels; optional Euclid" },
+        { name: "Toronto", degree: "BSc Mathematics", years: "4 yrs",
+          living: "C$18–22k/yr · ≈ RM52–64k", perSem: "≈ RM26–32k", basis: "Estimate", bc: "est",
+          aLevel: "5 IGCSE/GCSE + 3 A-levels; Calculus/Maths at AS or A level",
+          english: "IELTS 6.5 overall (no band below 6.0)", deadline: "15 Jan OUAC (recommended 7 Nov; documents 1 Feb)", tests: "No SAT/ACT required" }
+      ]},
+      { country: "Hong Kong", tier: "challenger", unis: [
+        { name: "HKU", degree: "BSc (Intensive Major in Mathematics)", years: "4 yrs",
+          living: "HK$67.3–87.9k/yr · ≈ RM36–47k", perSem: "≈ RM18–23.5k", basis: "Official", bc: "off",
+          aLevel: "Competitive — lowest 2025 GCEAL score: 1A*, 2A",
+          english: "IELTS 6.5 overall, W & S ≥6.0 (same attempt); GCE AS/A-Level English C accepted", deadline: "First round ~25 Nov · closes ~25 Aug", tests: "Interview/selection possible; major after 2 yrs" },
+        { name: "HKUST", degree: "BSc Mathematics (7 tracks)", years: "4 yrs",
+          living: "≈ HK$86–116k/yr · ≈ RM46–62k", perSem: "≈ RM23–31k", basis: "Official est", bc: "off",
+          aLevel: "GCEAL/IAL with Mathematics required; exact grades not published",
+          english: "IELTS 6.0 overall · TOEFL 80", deadline: "Priority ~25 Nov · closes 30 Jun", tests: "Enter via Science (Group A); declare Maths after Yr 1" }
+      ]},
+      { country: "USA", tier: "challenger", unis: [
+        { name: "Purdue", degree: "BS Mathematics", years: "4 yrs",
+          living: "US$20.6k/yr incl. housing/food + other · ≈ RM86k", perSem: "≈ RM43k", basis: "Official", bc: "off",
+          aLevel: "A-levels accepted; strong Maths expected; SAT/ACT/CLT expected (98.3% of admits provided)",
+          english: "TOEFL 4.5 (min 4.0/section, new scale) · IELTS 6.5 (min 6.0 each) · DET 115", deadline: "EA 1 Nov · Regular 15 Jan", tests: "SAT/ACT/CLT expected; no interview" },
+        { name: "Northeastern", degree: "BS Mathematics (co-op)", years: "4–5 yrs",
+          living: "US$25.6k/yr · ≈ RM107k", perSem: "≈ RM53.5k", basis: "Official est", bc: "off",
+          aLevel: "A-levels accepted; holistic review; predicted or final results",
+          english: "No minimum — admitted middle 50% IELTS 7.5–8.0; TOEFL iBT 5.0–5.5 (new scale)", deadline: "ED I / EA 1 Nov · ED II / RD 1 Jan", tests: "Test-optional (SAT/ACT); co-op optional; internationals merit-only" }
+      ]}
+    ];
+
+    addSlide("compare-years", "Compare", "compare", "Years & living cost", "Final 12 · per year & ≈ per semester", "Compare 1",
+      `<div class="slide-inner">
+        <p class="eyebrow">Compare · years & living cost</p>
+        <h1>Years &amp; living cost</h1>
+        <p class="lede">How many years, and what living costs <strong>per academic year</strong> (≈ half per semester), in MYR at 16 Dec 2026 FX. Tuition is separate — see Costs at a glance.</p>
+        ${COMPARE.map(g => `
+          <div class="group">
+            <div class="group-head"><span class="tier ${g.tier}">${g.country.toUpperCase()}</span><span class="g-count">${g.unis.length} options</span></div>
+            ${g.unis.map(u => `<div class="cmp-card">
+              <div class="cmp-top"><span class="cmp-name">${esc(u.name)}</span><span class="cmp-years">${esc(u.years)}</span></div>
+              <span class="cmp-degree">${esc(u.degree)}</span>
+              <div class="cmp-line"><span class="k">Living / yr</span><span class="v">${esc(u.living)} <span class="cmp-basis ${u.bc}">${esc(u.basis)}</span></span></div>
+              <div class="cmp-line"><span class="k">≈ Per sem</span><span class="v">${esc(u.perSem)}</span></div>
+            </div>`).join("")}
+          </div>`).join("")}
+        <div class="cmp-usa">
+          <b>USA — all four compared (years + living)</b>
+          <div class="u-row"><b>Purdue</b> (main) · 4 yrs · living ~US$20.6k/yr incl. housing/food + other (≈ RM86k) · official COA ~RM220k — above the normal cap, inside ~RM230k stretch.</div>
+          <div class="u-row"><b>Northeastern</b> (main) · 4–5 yrs · living ~US$25.6k/yr (≈ RM107k) · total COA US$98.3k ≈ RM411k — needs merit/co-op.</div>
+          <div class="u-row"><b>MIT</b> (lottery, separate application) · 4 yrs · living inside US$92,760 total (≈ RM388k) · need-blind full-need.</div>
+          <div class="u-row"><b>Princeton</b> (note only) · 4 yrs · living inside US$98,698 total (2027–28) (≈ RM413k) · need-blind full-need; SAT/ACT required for fall 2028.</div>
+        </div>
+        <p class="tiny">EST = estimate; Official = university-published living estimate. Per-semester ≈ half (Waterloo: per study term). Ruled out / Bench list on the next comparison slide.</p>
+      </div>`, [
+        "Does the living-cost gap change how you rank any of the 12?",
+        "Is a 3-year degree (NL/NZ) worth more to you than a 4-year one?"
+      ]);
+
+    addSlide("compare-admission", "Compare", "compare", "Admission criteria", "Final 12 · A-level · English · deadline · extras", "Compare 2",
+      `<div class="slide-inner">
+        <p class="eyebrow">Compare · admission criteria</p>
+        <h1>Admission criteria</h1>
+        <p class="lede">A-level requirement · English · deadline · extras for all 12. Pulled from official pages 18 Dec 2026; items to confirm are flagged.</p>
+        ${COMPARE.map(g => `
+          <div class="group">
+            <div class="group-head"><span class="tier ${g.tier}">${g.country.toUpperCase()}</span><span class="g-count">${g.unis.length} options</span></div>
+            ${g.unis.map(u => `<div class="cmp-card">
+              <div class="cmp-top"><span class="cmp-name">${esc(u.name)}</span><span class="cmp-years">${esc(u.years)}</span></div>
+              <span class="cmp-degree">${esc(u.degree)}</span>
+              <div class="cmp-line"><span class="k">A-level</span><span class="v">${esc(u.aLevel)}</span></div>
+              <div class="cmp-line"><span class="k">English</span><span class="v">${esc(u.english)}</span></div>
+              <div class="cmp-line"><span class="k">Deadline</span><span class="v">${esc(u.deadline)}</span></div>
+              <div class="cmp-line"><span class="k">Extras</span><span class="v">${esc(u.tests)}</span></div>
+            </div>`).join("")}
+          </div>`).join("")}
+        <div class="cmp-usa">
+          <b>USA — all four admission gist</b>
+          <div class="u-row"><b>Purdue</b> (main) · A-levels accepted; SAT/ACT/CLT expected; TOEFL 4.5 (new scale) / IELTS 6.5; EA 1 Nov / RD 15 Jan.</div>
+          <div class="u-row"><b>Northeastern</b> (main) · A-levels accepted; test-optional; English test required (no min; mid-50% IELTS 7.5–8.0, TOEFL new scale 5.0–5.5); ED I/EA 1 Nov, ED II/RD 1 Jan.</div>
+          <div class="u-row"><b>MIT</b> (lottery) · SAT/ACT required; EA 1 Nov / RA 4 Jan; need-blind full-need.</div>
+          <div class="u-row"><b>Princeton</b> (note only) · SAT/ACT required for fall 2028 entry; SCEA 1 Nov / RD 1 Jan; need-blind full-need.</div>
+        </div>
+        <p class="tiny"><b>Ruled out / Bench (footnote):</b> Utrecht · VU Amsterdam · Twente · Lund · Otago · Victoria; CUHK excluded — bilingual, not fully English-medium. Dates are 2027-cycle; shift +1 year for 2028 entry and verify on official pages.</p>
+      </div>`, [
+        "Which application criteria are you most confident about — and which need a Plan B?",
+        "Does any new entry (NUS, Toronto, HKUST, Purdue, Northeastern) change your top three?"
+      ]);
+
+    // 15. Pure-first scorecard
+    const SCORES = [
+      { name: "Groningen — BSc Mathematics", total: 81.5, top: true,
+        s: [["Pure", 9], ["Asia/MSc", 7], ["Cost", 8], ["Fit", 10], ["Work", 5], ["Admission", 9]] },
+      { name: "Waterloo — BMath co-op", total: 78.0, top: true,
+        s: [["Pure", 9], ["Asia/MSc", 9], ["Cost", 5], ["Fit", 7], ["Work", 10], ["Admission", 5]] },
+      { name: "NTU — BSc Mathematical Sciences", total: 77.5, top: true,
+        s: [["Pure", 8], ["Asia/MSc", 9], ["Cost", 8], ["Fit", 6], ["Work", 8], ["Admission", 5]] },
+      { name: "HKUST — BSc Mathematics", total: 77.0, top: false,
+        s: [["Pure", 9], ["Asia/MSc", 9], ["Cost", 6], ["Fit", 7], ["Work", 7], ["Admission", 5]] },
+      { name: "NUS — BSc Mathematics", total: 76.5, top: false,
+        s: [["Pure", 8], ["Asia/MSc", 9], ["Cost", 8], ["Fit", 6], ["Work", 7], ["Admission", 5]] },
+      { name: "Canterbury — BSc Mathematics", total: 68.5, top: false,
+        s: [["Pure", 7], ["Asia/MSc", 5], ["Cost", 8], ["Fit", 8], ["Work", 5], ["Admission", 9]] },
+      { name: "HKU — BSc (Intensive Major)", total: 67.0, top: false,
+        s: [["Pure", 8], ["Asia/MSc", 9], ["Cost", 4], ["Fit", 5], ["Work", 7], ["Admission", 5]] },
+      { name: "Toronto — BSc Mathematics", total: 62.5, top: false,
+        s: [["Pure", 8], ["Asia/MSc", 7], ["Cost", 4], ["Fit", 6], ["Work", 5], ["Admission", 5]] },
+      { name: "Purdue — BS Mathematics", total: 59.5, top: false,
+        s: [["Pure", 7], ["Asia/MSc", 6], ["Cost", 4], ["Fit", 6], ["Work", 6], ["Admission", 7]] },
+      { name: "Northeastern — BS Mathematics", total: 57.0, top: false,
+        s: [["Pure", 6], ["Asia/MSc", 6], ["Cost", 3], ["Fit", 6], ["Work", 9], ["Admission", 6]] },
+      { name: "Auckland — BSc Mathematics", total: 54.5, top: false,
+        s: [["Pure", 6], ["Asia/MSc", 4], ["Cost", 5], ["Fit", 6], ["Work", 5], ["Admission", 9]] },
+      { name: "TU/e — BSc Applied Mathematics", total: 54.0, top: false,
+        s: [["Pure", 2], ["Asia/MSc", 6], ["Cost", 7], ["Fit", 7], ["Work", 7], ["Admission", 9]] }
+    ];
+    const scoreChip = ([label, val]) => `<span class="score-chip${val <= 3 ? " low" : val >= 8 ? " high" : ""}"><b>${label}</b> ${val}</span>`;
+    addSlide("scorecard", "Decide", "scorecard", "Your pure-first scorecard", "Scores 1–10 · total /100 · discussed 18 Dec 2026", "Decision",
+      `<div class="slide-inner">
+        <p class="eyebrow">Decide · pure-first weights · final 12</p>
+        <h1>Your pure-first scorecard</h1>
+        <p class="lede"><strong>All 12 finalists scored.</strong> <strong>Weights:</strong> Pure maths 30 · Asia/MSc positioning 20 · Cost 20 · Fit/teaching 15 · Work/co-op 10 · Admission realism 5. Based on your priorities and the official facts — a discussion tool, not a verdict.</p>
+        ${SCORES.map((r, i) => `<div class="score-row${r.top ? " top3" : ""}">
+          <div class="score-top"><span class="score-rank">${i + 1}</span><span class="score-name">${esc(r.name)}</span><span class="score-total">${r.total.toFixed(1)}</span></div>
+          <div class="score-track"><span class="score-fill" style="--w:${r.total}"></span></div>
+          <div class="score-chips">${r.s.map(scoreChip).join("")}</div>
+        </div>`).join("")}
+        <div class="note-box"><strong>MIT &amp; Princeton:</strong> excluded from the ranking — lottery / ultra-reach notes; high fit only if admitted with enough aid.<br><strong>Bench reference:</strong> Utrecht 76.0 · VU Amsterdam 74.5 · Lund 71.5 · Otago 59.0 · Twente 57.5. <strong>CUHK</strong> excluded under your full-English rule — bilingual, not fully English-medium.</div>
+        <div class="note-box" style="border-left-color:var(--gold); background:var(--gold-soft)"><strong>What the table says:</strong> Groningen leads; Waterloo, NTU, HKUST and NUS cluster right behind (HKUST/NUS are the strongest new entries). Purdue slips because its official COA (~RM220k) is above the normal cap, though still inside the ~RM230k stretch. Northeastern is held back by its ~RM411k sticker despite co-op. TU/e scores 2/10 on “pure kept open” — kept in core as an applied hedge. NTU's 3-year bond may restrict going straight to an MSc abroad — verify deferral first.</div>
+      </div>`, [
+        "Does this ranking match your gut? If not, which score would you change?",
+        "If offers came from Groningen, Waterloo and NTU on the same day, which envelope do you open first?"
+      ]);
+
+    // 16. Open questions — answered
+    addSlide("verify", "Before applying", "verify", "Your 7 questions — answered", "Answered from official pages · 18 Dec 2026", "Answers",
+      `<div class="slide-inner">
+        <p class="eyebrow">Answers · checked 18 Dec 2026</p>
+        <h1>Your 7 questions — answered</h1>
+        <p class="lede">All seven open items, answered from official pages. Tap items to mark them as reviewed — saved on this device.</p>
+        <div class="check-progress"><span id="checkCount">7 of 7 reviewed</span><span class="cp-bar"><span class="cp-fill" id="checkFill"></span></span></div>
+        <div class="checklist" id="checklist">
+          ${CHECKS.map(([head, text], i) => `
+            <label class="check-item" for="chk-${i}">
+              <input type="checkbox" id="chk-${i}" data-check="${i}">
+              <span class="check-box" aria-hidden="true">✓</span>
+              <span class="check-text"><b>${esc(head)}</b> — ${esc(text)}</span>
+            </label>`).join("")}
+        </div>
+        <p class="tiny">Sources: NTU Indicative Grade Profile; Canterbury CIE/overseas admission + English requirements pages; TU/e Admission to the Bachelor; University of Groningen VWO-equivalent qualifications + accommodation; Waterloo co-op earnings 2025 + first-year tuition; HKU Science Faculty FAQ; HKU/NTU/MIT scholarship & aid pages.</p>
+      </div>`, [
+        "Now that these are answered, what — if anything — still worries you?",
+        "Which answer changes your ranking, if any?"
+      ]);
+
+    // 16. Next steps
+    addSlide("next", "Before applying", "next", "Next steps", "Where and when to apply", "Apply",
+      `<div class="slide-inner">
+        <p class="eyebrow">Next steps</p>
+        <h1>Next steps</h1>
+        <p class="lede">Application routes and the first deadlines to plan around.</p>
+        <div class="next-grid">
+          ${NEXT.map(([ico, title, text]) => `<div class="next-item"><span class="n-ico" aria-hidden="true">${ico}</span><span><b>${esc(title)}</b><span>${esc(text)}</span></span></div>`).join("")}
+        </div>
+        <p class="closing">Final 12 first · <em>MIT as a separate lottery ticket.</em></p>
+        <div class="closing-rule"></div>
+        <p style="margin:0 0 10px"><a class="chip-link" href="talk.html">💬 Open the parent talking points <span class="arr" aria-hidden="true">→</span></a></p>
+        <p class="tiny">UCAS is not relevant for these routes. Some dates above are for the 2027 cycle — re-check each university for 2028 entry. Sources: official university pages checked 16–18 Dec 2026. Costs in MYR at 16 Dec 2026 FX.</p>
+      </div>`, [
+        "Which applications will you start first, and by when?",
+        "What single question still worries you most about this shortlist?"
+      ]);
+
+    /* ============================================================
+       RENDER
+       ============================================================ */
+    const stage = document.getElementById("stage");
+    const slideEls = SLIDES.map((s, i) => {
+      const sec = document.createElement("section");
+      sec.className = "slide" + (s.tierClass === "cover" ? " slide-cover" : "");
+      sec.id = "s" + (i + 1);
+      sec.dataset.index = String(i);
+      sec.setAttribute("aria-label", `Slide ${i + 1} of ${SLIDES.length}: ${s.title}`);
+      sec.innerHTML = s.html;
+      stage.appendChild(sec);
+      return sec;
+    });
+
+    /* ============================================================
+       STATE + NAVIGATION
+       ============================================================ */
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const tocBtn = document.getElementById("tocBtn");
+    const counter = document.getElementById("counter");
+    const topProgress = document.getElementById("topProgress");
+    const bottomProgress = document.getElementById("bottomProgress");
+    const speakBtn = document.getElementById("speakBtn");
+    const speakLabel = document.getElementById("speakLabel");
+    const sheet = document.getElementById("contentsSheet");
+    const sheetBackdrop = document.getElementById("sheetBackdrop");
+    const sheetList = document.getElementById("sheetList");
+    const sheetClose = document.getElementById("sheetClose");
+    const toastEl = document.getElementById("toast");
+    const modeBtns = Array.from(document.querySelectorAll(".mode-btn"));
+
+    let index = 0;
+    let toastTimer = null;
+
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1500);
+    }
+
+    function parseHash() {
+      const n = parseInt((location.hash || "").replace(/^#s?/, ""), 10);
+      return Number.isFinite(n) && n >= 1 && n <= SLIDES.length ? n - 1 : 0;
+    }
+
+    function goTo(n, opts = {}) {
+      const target = Math.max(0, Math.min(SLIDES.length - 1, n));
+      if (target === index && !opts.force) { closeSheet(); return; }
+      const dir = target >= index ? 1 : -1;
+      stage.style.setProperty("--dir", String(dir));
+      stopSpeech();
+      slideEls[index].classList.remove("active");
+      slideEls[index].setAttribute("aria-hidden", "true");
+      index = target;
+      slideEls[index].classList.add("active");
+      slideEls[index].setAttribute("aria-hidden", "false");
+      slideEls[index].scrollTop = 0;
+      const pct = ((index + 1) / SLIDES.length * 100).toFixed(2) + "%";
+      topProgress.style.width = pct;
+      bottomProgress.style.width = pct;
+      counter.textContent = `${index + 1} / ${SLIDES.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === SLIDES.length - 1;
+      try { history.replaceState(null, "", "#s" + (index + 1)); } catch (e) { /* file protocol */ }
+      updateTocCurrent();
+      closeSheet();
+    }
+    const next = () => goTo(index + 1);
+    const prev = () => goTo(index - 1);
+
+    /* ============================================================
+       CONTENTS SHEET
+       ============================================================ */
+    const groups = [...new Set(SLIDES.map(s => s.section))];
+    sheetList.innerHTML = groups.map(g => {
+      const items = SLIDES.map((s, i) => ({ s, i })).filter(x => x.s.section === g);
+      return `<div class="sheet-group"><p class="sheet-group-title">${esc(g)}</p>${items.map(({ s, i }) => {
+        const tc = ["core", "challenger", "lottery"].includes(s.tierClass) ? " t-" + s.tierClass : "";
+        const num = tc ? UNIS.find(u => u.id === s.id)?.n || (i + 1) : i + 1;
+        return `<button type="button" class="toc-item${tc}" data-goto="${i}">
+          <span class="toc-num">${num}</span>
+          <span><span class="toc-title">${esc(s.title)}</span><span class="toc-sub">${esc(s.subtitle || "")}</span></span>
+          <span class="toc-meta">${esc(s.meta || "")}</span>
+        </button>`;
+      }).join("")}</div>`;
+    }).join("");
+
+    function updateTocCurrent() {
+      sheetList.querySelectorAll(".toc-item").forEach(b => {
+        const i = +b.dataset.goto;
+        b.classList.toggle("current", i === index);
+      });
+    }
+    function openSheet() {
+      updateTocCurrent();
+      sheet.classList.add("open");
+      sheetBackdrop.classList.add("open");
+      sheet.setAttribute("aria-hidden", "false");
+      setTimeout(() => { const cur = sheetList.querySelector(".toc-item.current"); if (cur) cur.scrollIntoView({ block: "center" }); }, 220);
+      sheetClose.focus({ preventScroll: true });
+    }
+    function closeSheet() {
+      sheet.classList.remove("open");
+      sheetBackdrop.classList.remove("open");
+      sheet.setAttribute("aria-hidden", "true");
+    }
+    sheetList.addEventListener("click", e => {
+      const b = e.target.closest(".toc-item");
+      if (!b) return;
+      goTo(+b.dataset.goto);
+    });
+    tocBtn.addEventListener("click", openSheet);
+    sheetClose.addEventListener("click", closeSheet);
+    sheetBackdrop.addEventListener("click", closeSheet);
+
+    /* ============================================================
+       INLINE SLIDE LINKS (overview rows)
+       ============================================================ */
+    stage.addEventListener("click", e => {
+      const jump = e.target.closest("[data-jump]");
+      if (!jump) return;
+      e.preventDefault();
+      goTo(+jump.dataset.jump);
+    });
+
+    /* ============================================================
+       MODE (Present / Discuss)
+       ============================================================ */
+    const MODE_KEY = "ms-deck-mode-v1";
+    function setMode(mode, persist = true) {
+      const isDiscuss = mode === "discuss";
+      document.body.classList.toggle("mode-discuss", isDiscuss);
+      document.body.classList.toggle("mode-present", !isDiscuss);
+      modeBtns.forEach(b => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      if (persist) { try { localStorage.setItem(MODE_KEY, mode); } catch (e) {} }
+      stopSpeech();
+    }
+    modeBtns.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+
+    /* ============================================================
+       SWIPE + KEYBOARD
+       ============================================================ */
+    let tx = 0, ty = 0, tt = 0, tracking = false;
+    stage.addEventListener("touchstart", e => {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      const t = e.touches[0];
+      tx = t.clientX; ty = t.clientY; tt = Date.now(); tracking = true;
+    }, { passive: true });
+    stage.addEventListener("touchend", e => {
+      if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - tx, dy = t.clientY - ty, dt = Date.now() - tt;
+      if (dt < 650 && Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+        if (dx < 0) next(); else prev();
+      }
+    }, { passive: true });
+    stage.addEventListener("touchcancel", () => { tracking = false; }, { passive: true });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeSheet(); stopSpeech(); return; }
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) { e.preventDefault(); next(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) { e.preventDefault(); prev(); }
+      else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+      else if (e.key === "End") { e.preventDefault(); goTo(SLIDES.length - 1); }
+    });
+
+    prevBtn.addEventListener("click", prev);
+    nextBtn.addEventListener("click", next);
+
+    /* ============================================================
+       READ ALOUD
+       ============================================================ */
+    const synth = window.speechSynthesis;
+    const canSpeak = !!(synth && window.SpeechSynthesisUtterance);
+    let speaking = false;
+    if (!canSpeak) {
+      speakBtn.hidden = true;
+    }
+    function cleanSpeech(text) {
+      return text
+        .replace(/[✦∑↗✓!→←☰🔊⇆]/g, " ")
+        .replace(/Click to open[^\n]*/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+    function slideSpeech() {
+      const sec = slideEls[index];
+      const clone = sec.cloneNode(true);
+      // In Present mode, discussion prompts are hidden and should not be read.
+      if (!document.body.classList.contains("mode-discuss")) {
+        clone.querySelectorAll(".discuss").forEach(el => el.remove());
+      }
+      clone.querySelectorAll(".chips, .tiny").forEach(el => el.remove());
+      return cleanSpeech(clone.textContent || "");
+    }
+    function resetSpeakUI() {
+      speaking = false;
+      speakBtn.classList.remove("speaking");
+      speakBtn.setAttribute("aria-pressed", "false");
+      speakBtn.setAttribute("aria-label", "Read this slide aloud");
+      if (speakLabel) speakLabel.textContent = "Read aloud";
+    }
+    function stopSpeech() {
+      if (!canSpeak) return;
+      try { synth.cancel(); } catch (e) {}
+      resetSpeakUI();
+    }
+    function startSpeech() {
+      const text = slideSpeech();
+      if (!text) return;
+      try { synth.cancel(); } catch (e) {}
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB";
+      u.rate = 0.98;
+      u.pitch = 1;
+      u.onstart = () => { speaking = true; speakBtn.classList.add("speaking"); speakBtn.setAttribute("aria-pressed", "true"); if (speakLabel) speakLabel.textContent = "Stop"; };
+      u.onend = () => resetSpeakUI();
+      u.onerror = () => resetSpeakUI();
+      speaking = true;
+      try { synth.speak(u); } catch (e) { resetSpeakUI(); }
+    }
+    if (canSpeak) {
+      speakBtn.addEventListener("click", () => {
+        if (speaking) { stopSpeech(); return; }
+        startSpeech();
+      });
+      window.addEventListener("beforeunload", stopSpeech);
+    }
+
+    /* ============================================================
+       CHECKLIST (persisted)
+       ============================================================ */
+    const CHECK_KEY = "ms-deck-checks-v2";
+    const checkBoxes = Array.from(document.querySelectorAll("[data-check]"));
+    function loadChecks() {
+      try {
+        const raw = localStorage.getItem(CHECK_KEY);
+        if (raw === null) return checkBoxes.map((_, i) => i); // answers are complete — default reviewed
+        return JSON.parse(raw);
+      } catch (e) { return checkBoxes.map((_, i) => i); }
+    }
+    function saveChecks() {
+      const done = checkBoxes.filter(b => b.checked).map(b => +b.dataset.check);
+      try { localStorage.setItem(CHECK_KEY, JSON.stringify(done)); } catch (e) {}
+    }
+    function updateCheckProgress() {
+      const done = checkBoxes.filter(b => b.checked).length;
+      const total = checkBoxes.length;
+      const el = document.getElementById("checkCount");
+      const fill = document.getElementById("checkFill");
+      if (el) el.textContent = `${done} of ${total} reviewed`;
+      if (fill) fill.style.width = (done / total * 100) + "%";
+      checkBoxes.forEach(b => b.closest(".check-item")?.classList.toggle("done", b.checked));
+    }
+    const savedChecks = loadChecks();
+    checkBoxes.forEach(b => {
+      const i = +b.dataset.check;
+      if (savedChecks.includes(i)) b.checked = true;
+      b.addEventListener("change", () => { saveChecks(); updateCheckProgress(); });
+    });
+    updateCheckProgress();
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    try { const m = localStorage.getItem(MODE_KEY); if (m === "discuss" || m === "present") setMode(m, false); } catch (e) {}
+    goTo(parseHash(), { force: true });
+    window.addEventListener("hashchange", () => { const n = parseHash(); if (n !== index) goTo(n); });
+  })();
+  </script>
+  <script>
+  // Offline support: works after first visit (and from Home Screen) via sw.js.
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+  }
+  </script>
+</body>
+</html>
